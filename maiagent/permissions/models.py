@@ -3,6 +3,7 @@
 Writer: Qian
 """
 
+from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 from maiagent.core.models import BaseSoftDeleteEnumModel
@@ -36,3 +37,48 @@ class Action(BaseSoftDeleteEnumModel):
 
         verbose_name = _("操作")
         verbose_name_plural = _("操作")
+
+
+class Permission(BaseSoftDeleteEnumModel):
+    """
+    系統權限, 由 Module 與 Action 交叉產生
+    """
+
+    module = models.ForeignKey(
+        Module,
+        on_delete=models.CASCADE,
+        verbose_name=_("模組"),
+    )
+    action = models.ForeignKey(
+        Action,
+        on_delete=models.CASCADE,
+        verbose_name=_("動作"),
+    )
+
+    # pylint: disable=too-few-public-methods
+    class Meta(BaseSoftDeleteEnumModel.Meta):
+        """
+        Meta 設定: 定義顯示名稱與唯一性約束
+        """
+
+        verbose_name = _("權限")
+        verbose_name_plural = _("權限")
+        unique_together = ["module", "action"]
+
+    def save(
+            self,
+            *args,
+            **kwargs,
+        ):
+
+        """
+        儲存前自動組合 name 與 code
+        """
+
+        if not self.name:
+            self.name = f"{self.module.name}-{self.action.name}"
+
+        if not self.code:
+            self.code = f"{self.module.code}_{self.action.code}"
+
+        super().save(*args, **kwargs)
