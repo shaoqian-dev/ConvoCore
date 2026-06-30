@@ -9,6 +9,7 @@ from django.utils import timezone
 
 from maiagent.core.models import AccountStatus
 from maiagent.core.models import ConversationStatus
+from maiagent.core.models import LoginType
 from maiagent.core.models import MessageRole
 
 
@@ -115,3 +116,14 @@ class TestMessageRoleModel(BaseEnumModelTest):
     model_class = MessageRole
     TEST_NAME = "使用者"
     TEST_CODE = "user"
+
+
+@pytest.mark.django_db
+class TestLoginTypeModel(BaseEnumModelTest):
+    """
+    測試登入類型模型
+    """
+
+    model_class = LoginType
+    TEST_NAME = "帳號密碼"
+    TEST_CODE = "password"

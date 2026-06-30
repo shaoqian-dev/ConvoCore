@@ -74,3 +74,18 @@ class MessageRole(BaseEnumModel):
 
         verbose_name = _("訊息角色")
         verbose_name_plural = _("訊息角色")
+
+
+class LoginType(BaseEnumModel):
+    """
+    登入類型 (例如: 帳號密碼, Google, FB)
+    """
+
+    # pylint: disable=too-few-public-methods
+    class Meta(BaseEnumModel.Meta):
+        """
+        Meta 設定: 定義顯示名稱
+        """
+
+        verbose_name = _("登入類型")
+        verbose_name_plural = _("登入類型")
