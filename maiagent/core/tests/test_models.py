@@ -1,15 +1,14 @@
 """
-檔案說明：測試模型
-Writer：Qian
+檔案說明: 測試模型
+Writer: Qian
 """
 
-# 第三方庫
 import pytest
 from django.db import IntegrityError
 from django.utils import timezone
 
-# 自定義模型
 from maiagent.core.models import AccountStatus
+
 
 @pytest.mark.django_db
 class TestAccountStatusModel:
@@ -60,7 +59,7 @@ class TestAccountStatusModel:
 
     def test_str_returns_name(self):
         """
-        測試將物件轉為字串時，回傳值為 name 欄位
+        測試將物件轉為字串時, 回傳值為 name 欄位
         """
 
         status = AccountStatus.objects.create(name="啟用", code="active")
