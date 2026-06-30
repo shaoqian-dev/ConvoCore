@@ -9,6 +9,7 @@ from django.utils import timezone
 
 from maiagent.core.models import AccountStatus
 from maiagent.core.models import ConversationStatus
+from maiagent.core.models import GroupSide
 from maiagent.core.models import LoginType
 from maiagent.core.models import LogLevel
 from maiagent.core.models import MessageRole
@@ -151,3 +152,14 @@ class TestRoutingStrategyModel(BaseEnumModelTest):
     model_class = RoutingStrategy
     TEST_NAME = "權重"
     TEST_CODE = "weight"
+
+
+@pytest.mark.django_db
+class TestGroupSideModel(BaseEnumModelTest):
+    """
+    測試群組方模型
+    """
+
+    model_class = GroupSide
+    TEST_NAME = "內部"
+    TEST_CODE = "internal"
