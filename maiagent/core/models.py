@@ -89,3 +89,18 @@ class LoginType(BaseEnumModel):
 
         verbose_name = _("登入類型")
         verbose_name_plural = _("登入類型")
+
+
+class LogLevel(BaseEnumModel):
+    """
+    日誌層級 (例如: 資訊、警告、錯誤)
+    """
+
+    # pylint: disable=too-few-public-methods
+    class Meta(BaseEnumModel.Meta):
+        """
+        Meta 設定: 定義顯示名稱
+        """
+
+        verbose_name = _("日誌層級")
+        verbose_name_plural = _("日誌層級")
