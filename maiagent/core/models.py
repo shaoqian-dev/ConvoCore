@@ -136,6 +136,21 @@ class GroupSide(BaseEnumModel):
         verbose_name_plural = _("群組方")
 
 
+class GroupPost(BaseEnumModel):
+    """
+    群組職務 (例如: 管理者、成員、訪客)
+    """
+
+    # pylint: disable=too-few-public-methods
+    class Meta(BaseEnumModel.Meta):
+        """
+        Meta 設定: 定義顯示名稱
+        """
+
+        verbose_name = _("群組職務")
+        verbose_name_plural = _("群組職務")
+
+
 class EventSource(BaseEnumModel):
     """
     事件來源 (例如: Celery、API、系統)
