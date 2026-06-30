@@ -175,3 +175,45 @@ class TestEventSourceModel(BaseEnumModelTest):
     model_class = EventSource
     TEST_NAME = "Celery"
     TEST_CODE = "celery"
+
+
+class BaseSoftDeleteEnumModelTest(BaseEnumModelTest):
+    """
+    共用軟刪除 Enum 類資料表的測試邏輯
+    """
+
+    def test_is_active_defaults_to_true(self):
+        """
+        測試啟用狀態預設為 True
+        """
+
+        instance = self.model_class.objects.create(
+            name=self.TEST_NAME,
+            code=self.TEST_CODE,
+        )
+
+        assert instance.is_active is True
+
+    def test_is_deleted_defaults_to_false(self):
+        """
+        測試刪除狀態預設為 False
+        """
+
+        instance = self.model_class.objects.create(
+            name=self.TEST_NAME,
+            code=self.TEST_CODE,
+        )
+
+        assert instance.is_deleted is False
+
+    def test_deleted_at_defaults_to_none(self):
+        """
+        測試刪除時間預設為空
+        """
+
+        instance = self.model_class.objects.create(
+            name=self.TEST_NAME,
+            code=self.TEST_CODE,
+        )
+
+        assert instance.deleted_at is None

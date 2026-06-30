@@ -149,3 +149,21 @@ class EventSource(BaseEnumModel):
 
         verbose_name = _("事件來源")
         verbose_name_plural = _("事件來源")
+
+
+class BaseSoftDeleteEnumModel(BaseEnumModel):
+    """
+    在 BaseEnumModel 基礎上, 加入軟刪除機制
+    """
+
+    is_active = models.BooleanField(_("是否啟用"), default=True)
+    is_deleted = models.BooleanField(_("是否刪除"), default=False)
+    deleted_at = models.DateTimeField(_("刪除時間"), null=True, blank=True)
+
+    # pylint: disable=too-few-public-methods
+    class Meta(BaseEnumModel.Meta):
+        """
+        Meta 設定: 設為抽象基底, 不會實際建立資料表
+        """
+
+        abstract = True
