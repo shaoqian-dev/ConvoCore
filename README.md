@@ -165,6 +165,43 @@ uv add <套件名稱>
 uv lock
 ```
 
+### Django建立App
+
+**建立App目錄**
+```bash
+# python manage.py startapp <app 名稱> <相對路徑>
+python manage.py startapp permissions maiagent/permissions
+
+# 使用docker指令調用容器環境建立Django App
+docker compose -f docker-compose.local.yml exec django python manage.py startapp permissions maiagent/permissions
+```
+
+**預設App內容如下**
+  - migrations\
+  - __init__.py
+  - admin.py
+  - apps.py
+  - models.py
+  - tests.py
+  - views.py
+
+**目錄調整**
+```bash
+
+# 刪除檔案
+docker compose -f docker-compose.local.yml exec django rm maiagent/permissions/tests.py
+
+# 建立測試目錄
+docker compose -f docker-compose.local.yml exec django mkdir maiagent/permissions/tests
+
+# 建立測試檔案
+docker compose -f docker-compose.local.yml exec django touch maiagent/permissions/tests/__init__.py
+docker compose -f docker-compose.local.yml exec django touch maiagent/permissions/tests/test_models.py
+```
+
+- 至config/settings/base.py內，將新的App加入到LOCAL_APPS內
+
+
 ## 專案目錄結構：
 ```markdown
 MaiAgent\
