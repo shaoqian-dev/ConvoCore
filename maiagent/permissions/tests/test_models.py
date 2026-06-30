@@ -10,6 +10,7 @@ from maiagent.core.tests.test_models import BaseSoftDeleteEnumModelTest
 from maiagent.permissions.models import Action
 from maiagent.permissions.models import Module
 from maiagent.permissions.models import Permission
+from maiagent.permissions.models import Role
 
 
 @pytest.mark.django_db
@@ -32,6 +33,17 @@ class TestActionModel(BaseSoftDeleteEnumModelTest):
     model_class = Action
     TEST_NAME = "新增"
     TEST_CODE = "create"
+
+
+@pytest.mark.django_db
+class TestRoleModel(BaseSoftDeleteEnumModelTest):
+    """
+    測試角色模型
+    """
+
+    model_class = Role
+    TEST_NAME = "管理員"
+    TEST_CODE = "admin"
 
 
 @pytest.mark.django_db
