@@ -164,3 +164,278 @@ uv add <套件名稱>
 ```bash
 uv lock
 ```
+
+## 專案目錄結構：
+```markdown
+MaiAgent\
+├── .devcontainer\                                              # VS Code Dev Container 設定，讓人可以直接用容器化開發環境
+|   ├── bash_history
+|   ├── bashrc.override.sh
+|   └── devcontainer.json
+|
+├── .envs\                                                      # 環境變數檔案（.local / .production），存 DATABASE_URL、密鑰等
+|   ├── .local\
+|   |   ├── .django
+|   |   └── .postgres
+|   |
+|   └── .production\
+|       ├── .django
+|       └── .postgres
+|
+├── .github\                                                    # GitHub Actions CI 設定（ci.yml）跟 dependabot 自動更新套件設定
+|   ├── workflows\
+|   |   └── ci.yml
+|   |
+|   └── dependabot.yml
+|
+├── .ruff_cache\                                                # ruff 執行後的快取，自動產生，不用管
+├── .venv\                                                      # uv 自動建立的虛擬環境
+|
+├── compose\
+|   ├── local\                                                  # 本地開發用的 Dockerfile 跟啟動腳本
+|   |   ├── django\                                             # Django 容器設定（含 celery worker、beat、flower 的啟動腳本）
+|   |   |   ├── celery\
+|   |   |   |   ├── beat\
+|   |   |   |   |   └── start
+|   |   |   |   |
+|   |   |   |   ├── flower\
+|   |   |   |   |   └── start
+|   |   |   |   |
+|   |   |   |   └── worker\
+|   |   |   |       └── start
+|   |   |   |
+|   |   |   ├── Dockerfile
+|   |   |   └── start
+|   |   |
+|   |   └── docs\                                               # 文件用的容器
+|   |       ├── Dockerfile
+|   |       └── start
+|   |
+|   └── production\                                             # 正式環境用的設定
+|       ├── django\
+|       |   ├── celery\
+|       |   |   ├── beat\
+|       |   |   |   └── start
+|       |   |   |
+|       |   |   ├── flower\
+|       |   |   |   └── start
+|       |   |   |
+|       |   |   └── worker\
+|       |   |       └── start
+|       |   |
+|       |   ├── Dockerfile
+|       |   ├── entrypoint
+|       |   └── start
+|       |
+|       ├── nginx\                                              # 反向代理設定
+|       |   ├── default.conf
+|       |   └── Dockerfile
+|       |
+|       ├── postgres\                                           # 含資料庫備份腳本
+|       |   ├── maintenance\
+|       |   |   ├── _sourced\
+|       |   |   |   ├── constants.sh
+|       |   |   |   ├── countdown.sh
+|       |   |   |   ├── messages.sh
+|       |   |   |   └── yes_no.sh
+|       |   |   |
+|       |   |   ├── backup
+|       |   |   ├── backups
+|       |   |   ├── restore
+|       |   |   └── rmbackup
+|       |   |
+|       |   └── Dockerfile
+|       |
+|       └── traefik\                                            # 正式環境的 HTTPS 反向代理
+|           ├── Dockerfile
+|           └── traefik.yml
+|
+├── config\
+|   ├── settings\
+|   |   ├── __init__.py
+|   |   ├── base.py                                             # 共用設定
+|   |   ├── local.py                                            # 本地開發專用設定
+|   |   ├── production.py                                       # 正式環境專用設定
+|   |   └── test.py                                             # 測試環境專用設定
+|   |
+|   ├── __init__.py
+|   ├── api_router.py                                           # DRF 的路由總表（你的 API endpoints 會註冊在這裡）
+|   ├── celery_app.py                                           # Celery 初始化設定
+|   ├── urls.py                                                 # Django 的總路由
+|   └── wsgi.py                                                 # WSGI 進入點（部署用）
+|
+├── core\
+|   ├── migrations\
+|   |   └── __init__.py
+|   |
+|   ├── tests\
+|   |   ├── __init__.py
+|   |   └── test_models.py
+|   |
+|   ├── __init__.py
+|   ├── admin.py
+|   ├── apps.py
+|   ├── models.py
+|   └── views.py
+|
+├── docs\                                                       # Sphinx 文件系統，產生技術文件用的
+|   ├── __init__.py
+|   ├── conf.py
+|   ├── howto.rst
+|   ├── index.rst
+|   ├── make.bat
+|   ├── Makefile
+|   └── users.rst
+|
+├── locale\                                                     # 多語系翻譯檔案（英文、法文、葡萄牙文）
+|   ├── en_US\
+|   |   └── LC_MESSAGES\
+|   |       └── django.po
+|   |
+|   ├── fr_FR\
+|   |   └── LC_MESSAGES\
+|   |       └── django.po
+|   |
+|   ├── pt_BR\
+|   |   └── LC_MESSAGES\
+|   |       └── django.po
+|   |
+|   └── README.md
+|
+├── maiagent\                                                   # 這是 cookiecutter 用「project_slug」自動產生的主資料夾
+|   ├── contrib\
+|   |   ├── sites\                                              # Django Sites framework 的客製化
+|   |   |   ├── migrations\
+|   |   |   |   ├── __init__.py
+|   |   |   |   ├── 0001_initial.py
+|   |   |   |   ├── 0002_alter_domain_unique.py
+|   |   |   |   ├── 0003_set_site_domain_and_name.py
+|   |   |   |   └── 0004_alter_options_ordering_domain.py
+|   |   |   |
+|   |   |   └── __init__.py
+|   |   |
+|   |   └── __init__.py
+|   |
+|   ├── core\
+|   |   ├── migrations\
+|   |   |   └── __init__.py
+|   |   |
+|   |   ├── tests\
+|   |   |   ├── __init__.py
+|   |   |   └── test_models.py
+|   |   |
+|   |   ├── __init__.py
+|   |   ├── admin.py
+|   |   ├── apps.py
+|   |   ├── models.py
+|   |   └── views.py
+|   |
+|   ├── static\                                                 # CSS、JS、圖片等靜態檔案
+|   |   ├── css\
+|   |   |   └── project.css
+|   |   |
+|   |   ├── fonts\
+|   |   |   └── .gitkeep
+|   |   |
+|   |   ├── images\
+|   |   |   └── favicons\
+|   |   |       └── favicon.ico
+|   |   |
+|   |   └── js\
+|   |       └── project.js#
+|   |
+|   ├── templates\                                              # HTML 模板（allauth 登入頁、首頁、錯誤頁等）
+|   |   ├── account\
+|   |   |   └── base_manage_password.html
+|   |   |
+|   |   ├── allauth\
+|   |   |   ├── elements\
+|   |   |   |   ├── alert.html
+|   |   |   |   ├── badge.html
+|   |   |   |   ├── button.html
+|   |   |   |   ├── field.html
+|   |   |   |   ├── fields.html
+|   |   |   |   ├── panel.html
+|   |   |   |   └── table.html
+|   |   |   |
+|   |   |   └── layouts\
+|   |   |       ├── entrance.html
+|   |   |       └── manage.html
+|   |   |
+|   |   ├── pages\
+|   |   |   ├── about.html
+|   |   |   └── home.html
+|   |   |
+|   |   ├── users\
+|   |   |   ├── user_detail.html
+|   |   |   └── user_form.html
+|   |   |
+|   |   ├── 403_csrf.html
+|   |   ├── 403.html
+|   |   ├── 404.html
+|   |   ├── 500.html
+|   |   └── base.html
+|   |
+|   ├── users\                                                  # 使用者相關功能（model、API、表單、測試）
+|   |   ├── api\
+|   |   |   ├── __init__.py
+|   |   |   ├── serializers.py
+|   |   |   └── views.py
+|   |   |
+|   |   ├── migrations\
+|   |   |   ├── __init__.py
+|   |   |   └── 0001_initial.py
+|   |   |
+|   |   ├── tests\
+|   |   |   ├── api\
+|   |   |   |   ├── __init__.py
+|   |   |   |   ├── test_openapi.py
+|   |   |   |   ├── test_urls.py
+|   |   |   |   └── test_views.py
+|   |   |   |
+|   |   |   ├── __init__.py
+|   |   |   ├── factories.py
+|   |   |   ├── test_admin.py
+|   |   |   ├── test_forms.py
+|   |   |   ├── test_models.py
+|   |   |   ├── test_tasks.py
+|   |   |   ├── test_urls.py
+|   |   |   └── test_views.py
+|   |   |
+|   |   ├── __init__.py
+|   |   ├── adapters.py
+|   |   ├── admin.py
+|   |   ├── apps.py
+|   |   ├── context_processors.py
+|   |   ├── forms.py
+|   |   ├── models.py
+|   |   ├── tasks.py
+|   |   ├── urls.py
+|   |   └── views.py
+|   |
+|   ├── __init__.py
+|   └── conftest.py                                             # pytest 的全域共用設定（fixture 等）
+|
+├── tests\                                                      # 專案層級的測試（目前只有測 dotenv 合併腳本）
+|   ├── __init__.py
+|   └── test_merge_production_dotenvs_in_dotenv.py
+|
+├── venv\                                                       # 你自己建的 conda 環境放這裡
+|
+├── .dockerignore                                               # Docker build 時要忽略的檔案
+├── .editorconfig                                               # 跨編輯器的程式碼風格統一設定
+├── .gitattributes                                              # Git 的檔案屬性設定（換行符號等）
+├── .gitignore                                                  # Git 忽略清單
+├── .pre-commit-config.yaml                                     # pre-commit 設定，commit 前自動檢查
+├── .python-version                                             # 指定 Python 版本
+├── .readthedocs.yml                                            # ReadTheDocs 文件託管設定
+├── docker-compose.docs.yml                                     # 文件系統用的容器編排
+├── docker-compose.local.yml                                    # 本地開發用的容器編排
+├── docker-compose.production.yml                               # 正式環境用的容器編排
+├── justfile                                                    # 類似 Makefile，定義常用指令的捷徑
+├── manage.py                                                   # Django 管理指令入口
+├── merge_production_dotenvs_in_dotenv.py                       # 部署時合併多個 env 檔案的工具腳本
+├── pyproject.toml                                              # 專案依賴、ruff/pytest/mypy 設定
+├── README.md                                                   # 專案說明
+└── uv.lock                                                     # 套件版本鎖定檔
+```
