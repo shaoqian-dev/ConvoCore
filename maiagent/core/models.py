@@ -134,3 +134,18 @@ class GroupSide(BaseEnumModel):
 
         verbose_name = _("群組方")
         verbose_name_plural = _("群組方")
+
+
+class EventSource(BaseEnumModel):
+    """
+    事件來源 (例如: Celery、API、系統)
+    """
+
+    # pylint: disable=too-few-public-methods
+    class Meta(BaseEnumModel.Meta):
+        """
+        Meta 設定: 定義顯示名稱
+        """
+
+        verbose_name = _("事件來源")
+        verbose_name_plural = _("事件來源")

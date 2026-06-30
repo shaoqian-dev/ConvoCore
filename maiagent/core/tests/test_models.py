@@ -9,6 +9,7 @@ from django.utils import timezone
 
 from maiagent.core.models import AccountStatus
 from maiagent.core.models import ConversationStatus
+from maiagent.core.models import EventSource
 from maiagent.core.models import GroupSide
 from maiagent.core.models import LoginType
 from maiagent.core.models import LogLevel
@@ -163,3 +164,14 @@ class TestGroupSideModel(BaseEnumModelTest):
     model_class = GroupSide
     TEST_NAME = "內部"
     TEST_CODE = "internal"
+
+
+@pytest.mark.django_db
+class TestEventSourceModel(BaseEnumModelTest):
+    """
+    測試事件來源模型
+    """
+
+    model_class = EventSource
+    TEST_NAME = "Celery"
+    TEST_CODE = "celery"
