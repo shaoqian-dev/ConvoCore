@@ -104,3 +104,18 @@ class LogLevel(BaseEnumModel):
 
         verbose_name = _("日誌層級")
         verbose_name_plural = _("日誌層級")
+
+
+class RoutingStrategy(BaseEnumModel):
+    """
+    路由策略 (例如: 權重、優先順序、固定)
+    """
+
+    # pylint: disable=too-few-public-methods
+    class Meta(BaseEnumModel.Meta):
+        """
+        Meta 設定: 定義顯示名稱
+        """
+
+        verbose_name = _("路由策略")
+        verbose_name_plural = _("路由策略")

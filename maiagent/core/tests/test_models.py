@@ -12,6 +12,7 @@ from maiagent.core.models import ConversationStatus
 from maiagent.core.models import LoginType
 from maiagent.core.models import LogLevel
 from maiagent.core.models import MessageRole
+from maiagent.core.models import RoutingStrategy
 
 
 class BaseEnumModelTest:
@@ -139,3 +140,14 @@ class TestLogLevelModel(BaseEnumModelTest):
     model_class = LogLevel
     TEST_NAME = "資訊"
     TEST_CODE = "info"
+
+
+@pytest.mark.django_db
+class TestRoutingStrategyModel(BaseEnumModelTest):
+    """
+    測試路由策略模型
+    """
+
+    model_class = RoutingStrategy
+    TEST_NAME = "權重"
+    TEST_CODE = "weight"
