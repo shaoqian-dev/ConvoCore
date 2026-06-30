@@ -39,6 +39,21 @@ class Action(BaseSoftDeleteEnumModel):
         verbose_name_plural = _("操作")
 
 
+class Role(BaseSoftDeleteEnumModel):
+    """
+    角色模組 (例如: 管理員, 使用者, 訪客)
+    """
+
+    # pylint: disable=too-few-public-methods
+    class Meta(BaseSoftDeleteEnumModel.Meta):
+        """
+        Meta 設定: 定義顯示名稱
+        """
+
+        verbose_name = _("角色")
+        verbose_name_plural = _("角色")
+
+
 class Permission(BaseSoftDeleteEnumModel):
     """
     系統權限, 由 Module 與 Action 交叉產生
