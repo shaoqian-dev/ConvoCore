@@ -6,6 +6,7 @@ Writer: Qian
 import pytest
 
 from maiagent.core.tests.test_models import BaseSoftDeleteEnumModelTest
+from maiagent.permissions.models import Action
 from maiagent.permissions.models import Module
 
 
@@ -18,3 +19,14 @@ class TestModuleModel(BaseSoftDeleteEnumModelTest):
     model_class = Module
     TEST_NAME = "對話管理"
     TEST_CODE = "conversation"
+
+
+@pytest.mark.django_db
+class TestActionModel(BaseSoftDeleteEnumModelTest):
+    """
+    測試操作模型
+    """
+
+    model_class = Action
+    TEST_NAME = "新增"
+    TEST_CODE = "create"
