@@ -60,3 +60,43 @@ class Scene(BaseSoftDeleteEnumModel):
 
         verbose_name = _("場景設置")
         verbose_name_plural = _("場景設置")
+
+
+class SceneAIModule(models.Model):
+    """
+    場景AI模組關係表, 綁定 Scene 跟 AIModule 關係
+    """
+
+    scene = models.ForeignKey(
+        Scene,
+        on_delete=models.CASCADE,
+        verbose_name=_("場景"),
+    )
+
+    ai_module = models.ForeignKey(
+        AIModule,
+        on_delete=models.CASCADE,
+        verbose_name=_("AI模組"),
+    )
+
+    weight = models.PositiveIntegerField(_("權重"), default=1)
+    priority = models.PositiveIntegerField(_("優先順序"), default=1)
+    is_active = models.BooleanField(_("是否啟用"), default=True)
+    created_at = models.DateTimeField(_("建立時間"), auto_now_add=True)
+    updated_at = models.DateTimeField(_("更新時間"), auto_now=True)
+
+    # pylint: disable=too-few-public-methods
+    class Meta:
+        """
+        Meta 設定: 定義顯示名稱與唯一性約束
+        """
+
+        ordering = ["id"]
+        verbose_name = _("場景AI模組")
+        verbose_name_plural = _("場景AI模組")
+
+        # 限制外鍵組合唯一性
+        unique_together = ["scene", "ai_module"]
+
+    def __str__(self):
+        return f"{self.scene.name}-{self.ai_module.name}"

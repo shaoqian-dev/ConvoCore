@@ -9,6 +9,7 @@ from django.utils import timezone
 
 from maiagent.ai_modules.models import AIModule
 from maiagent.ai_modules.models import Scene
+from maiagent.ai_modules.models import SceneAIModule
 from maiagent.core.models import RoutingStrategy
 
 
@@ -224,3 +225,135 @@ class TestSceneModel:
         scene, _ = self._create_scene()
 
         assert scene.deleted_at is None
+
+
+@pytest.mark.django_db
+class TestSceneAIModuleModel:
+    """
+    測試場景AI模組模型
+    """
+
+    scene_class = Scene
+    routing_strategy_class = RoutingStrategy
+    ai_module_class = AIModule
+    scene_ai_module_class = SceneAIModule
+
+    ROUTING_STRATEGY_NAME = "權重"
+    ROUTING_STRATEGY_CODE = "weight"
+    SCENE_NAME = "test_name"
+    SCENE_CODE = "test_code"
+    AI_MODULE_NAME = "gpt"
+    AI_MODULE_CODE = "open_ai"
+    AI_MODULE_API_PATH = "test_path"
+    AI_MODULE_API_KEY_ENV_NAME = "test_env"
+
+    def _create_scene_and_ai_module(self):
+        """
+        建立測試用的 scene 與 ai_module
+        """
+
+        routing_strategy = self.routing_strategy_class.objects.create(
+            name=self.ROUTING_STRATEGY_NAME,
+            code=self.ROUTING_STRATEGY_CODE,
+        )
+
+        scene = self.scene_class.objects.create(
+            name=self.SCENE_NAME,
+            code=self.SCENE_CODE,
+            routing_strategy=routing_strategy,
+        )
+
+        ai_module = self.ai_module_class.objects.create(
+            name=self.AI_MODULE_NAME,
+            code=self.AI_MODULE_CODE,
+            api_path=self.AI_MODULE_API_PATH,
+            api_key_env_name=self.AI_MODULE_API_KEY_ENV_NAME,
+        )
+
+        return scene, ai_module
+
+    def test_can_create_scene_ai_module(self):
+        """
+        測試指派場景與AI模組
+        """
+
+        scene, ai_module = self._create_scene_and_ai_module()
+        scene_ai_module = self.scene_ai_module_class.objects.create(
+            scene=scene,
+            ai_module=ai_module,
+        )
+
+        assert scene_ai_module.id is not None
+        assert scene_ai_module.scene == scene
+        assert scene_ai_module.ai_module == ai_module
+
+    def test_scene_and_ai_module_combination_must_be_unique(self):
+        """
+        測試相同的 scene 與 ai_module 組合不可重複建立
+        """
+
+        scene, ai_module = self._create_scene_and_ai_module()
+        self.scene_ai_module_class.objects.create(
+            scene=scene,
+            ai_module=ai_module,
+        )
+
+        with pytest.raises(IntegrityError):
+            self.scene_ai_module_class.objects.create(
+                scene=scene,
+                ai_module=ai_module,
+            )
+
+    def test_created_at_and_updated_at_are_auto_generated(self):
+        """
+        測試創建時間與更新時間資料是自動建立
+        """
+
+        scene, ai_module = self._create_scene_and_ai_module()
+        scene_ai_module = self.scene_ai_module_class.objects.create(
+            scene=scene,
+            ai_module=ai_module,
+        )
+
+        assert scene_ai_module.created_at is not None
+        assert scene_ai_module.updated_at is not None
+        assert scene_ai_module.created_at <= timezone.now()
+
+    def test_is_active_defaults_to_true(self):
+        """
+        測試啟用狀態預設為 True
+        """
+
+        scene, ai_module = self._create_scene_and_ai_module()
+        scene_ai_module = self.scene_ai_module_class.objects.create(
+            scene=scene,
+            ai_module=ai_module,
+        )
+
+        assert scene_ai_module.is_active is True
+
+    def test_weight_defaults_to_one(self):
+        """
+        測試權重預設為 1
+        """
+
+        scene, ai_module = self._create_scene_and_ai_module()
+        scene_ai_module = self.scene_ai_module_class.objects.create(
+            scene=scene,
+            ai_module=ai_module,
+        )
+
+        assert scene_ai_module.weight == 1
+
+    def test_priority_defaults_to_one(self):
+        """
+        測試優先順序預設為 1
+        """
+
+        scene, ai_module = self._create_scene_and_ai_module()
+        scene_ai_module = self.scene_ai_module_class.objects.create(
+            scene=scene,
+            ai_module=ai_module,
+        )
+
+        assert scene_ai_module.priority == 1
