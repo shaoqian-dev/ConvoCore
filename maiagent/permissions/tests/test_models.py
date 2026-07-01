@@ -5,12 +5,16 @@ Writer: Qian
 
 import pytest
 from django.db import IntegrityError
+from django.utils import timezone
 
+from maiagent.core.models import GroupPost
+from maiagent.core.models import GroupSide
 from maiagent.core.tests.test_models import BaseSoftDeleteEnumModelTest
 from maiagent.permissions.models import Action
 from maiagent.permissions.models import Module
 from maiagent.permissions.models import Permission
 from maiagent.permissions.models import Role
+from maiagent.permissions.models import UserGroup
 
 
 @pytest.mark.django_db
@@ -140,3 +144,127 @@ class TestPermissionModel:
         permission = self.permission_class.objects.create(module=module, action=action)
 
         assert permission.is_deleted is False
+
+
+@pytest.mark.django_db
+class TestUserGroupModel:
+    """
+    測試使用者群組模型
+    """
+
+    side_class = GroupSide
+    post_class = GroupPost
+    group_class = UserGroup
+
+    SIDE_NAME = "內部"
+    SIDE_CODE = "internal"
+    POST_NAME = "客服人員"
+    POST_CODE = "agent"
+
+    TEST_NAME = "客服"
+    TEST_CODE = "customer_service"
+
+    def _create_user_group(self):
+        """
+        建立測試用的 UserGroup (含必要的 side、post 外鍵)
+        """
+
+        side = self.side_class.objects.create(name=self.SIDE_NAME, code=self.SIDE_CODE)
+        post = self.post_class.objects.create(name=self.POST_NAME, code=self.POST_CODE)
+
+        return self.group_class.objects.create(
+            name=self.TEST_NAME,
+            code=self.TEST_CODE,
+            side=side,
+            post=post,
+        ), side, post
+
+    def test_can_create_user_group(self):
+        """
+        測試建立使用者群組
+        """
+
+        user_group, side, post = self._create_user_group()
+
+        assert user_group.id is not None
+        assert user_group.side == side
+        assert user_group.post == post
+
+    def test_description_is_optional(self):
+        """
+        測試備註欄位選填
+        """
+
+        user_group, _, _ = self._create_user_group()
+
+        assert user_group.description == ""
+
+    def test_created_at_and_updated_at_are_auto_generated(self):
+        """
+        測試創建時間與更新時間資料是自動建立
+        """
+
+        user_group, _, _ = self._create_user_group()
+
+        assert user_group.created_at is not None
+        assert user_group.updated_at is not None
+        assert user_group.created_at <= timezone.now()
+
+    def test_code_must_be_unique(self):
+        """
+        測試code為唯一值
+        """
+
+        side = self.side_class.objects.create(name=self.SIDE_NAME, code=self.SIDE_CODE)
+        post = self.post_class.objects.create(name=self.POST_NAME, code=self.POST_CODE)
+
+        self.group_class.objects.create(
+            name=self.TEST_NAME,
+            code=self.TEST_CODE,
+            side=side,
+            post=post,
+        )
+
+        with pytest.raises(IntegrityError):
+            self.group_class.objects.create(
+                name="重複",
+                code=self.TEST_CODE,
+                side=side,
+                post=post,
+            )
+
+    def test_str_returns_name(self):
+        """
+        測試將物件轉為字串時, 回傳值為 name 欄位
+        """
+
+        user_group, _, _ = self._create_user_group()
+
+        assert str(user_group) == self.TEST_NAME
+
+    def test_is_active_defaults_to_true(self):
+        """
+        測試啟用狀態預設為 True
+        """
+
+        user_group, _, _ = self._create_user_group()
+
+        assert user_group.is_active is True
+
+    def test_is_deleted_defaults_to_false(self):
+        """
+        測試刪除狀態預設為 False
+        """
+
+        user_group, _, _ = self._create_user_group()
+
+        assert user_group.is_deleted is False
+
+    def test_deleted_at_defaults_to_none(self):
+        """
+        測試刪除時間預設為空
+        """
+
+        user_group, _, _ = self._create_user_group()
+
+        assert user_group.deleted_at is None
