@@ -14,6 +14,7 @@ from maiagent.permissions.models import Action
 from maiagent.permissions.models import Module
 from maiagent.permissions.models import Permission
 from maiagent.permissions.models import Role
+from maiagent.permissions.models import RolePermission
 from maiagent.permissions.models import UserGroup
 
 
@@ -268,3 +269,89 @@ class TestUserGroupModel:
         user_group, _, _ = self._create_user_group()
 
         assert user_group.deleted_at is None
+
+
+@pytest.mark.django_db
+class TestRolePermissionModel:
+    """
+    測試角色權限模型
+    """
+
+    role_class = Role
+    permission_class = Permission
+    role_permission_class = RolePermission
+
+    ROLE_NAME = "管理者"
+    ROLE_CODE = "admin"
+    ACTION_NAME = "新增"
+    ACTION_CODE = "create"
+    MODULE_NAME = "對話管理"
+    MODULE_CODE = "conversation"
+
+    def _create_role_and_permission(self):
+        """
+        建立測試用的 role 與 permission
+        """
+
+        role = self.role_class.objects.create(
+            name=self.ROLE_NAME,
+            code=self.ROLE_CODE,
+        )
+
+        module = Module.objects.create(
+            name=self.MODULE_NAME,
+            code=self.MODULE_CODE,
+        )
+
+        action = Action.objects.create(
+            name=self.ACTION_NAME,
+            code=self.ACTION_CODE,
+        )
+
+        permission = self.permission_class.objects.create(
+            module=module,
+            action=action,
+        )
+
+        return role, permission
+
+    def test_can_create_role_permission(self):
+        """
+        測試指派角色權限
+        """
+
+        role, permission = self._create_role_and_permission()
+        role_permission = self.role_permission_class.objects.create(
+            role=role,
+            permission=permission,
+        )
+
+        assert role_permission.id is not None
+        assert role_permission.role == role
+        assert role_permission.permission == permission
+
+    def test_role_and_permission_combination_must_be_unique(self):
+        """
+        測試相同的 role 與 permission 組合不可重複建立
+        """
+
+        role, permission = self._create_role_and_permission()
+        self.role_permission_class.objects.create(role=role, permission=permission)
+
+        with pytest.raises(IntegrityError):
+            self.role_permission_class.objects.create(role=role, permission=permission)
+
+    def test_created_at_and_updated_at_are_auto_generated(self):
+        """
+        測試創建時間與更新時間資料是自動建立
+        """
+
+        role, permission = self._create_role_and_permission()
+        role_permission = self.role_permission_class.objects.create(
+            role=role,
+            permission=permission,
+        )
+
+        assert role_permission.created_at is not None
+        assert role_permission.updated_at is not None
+        assert role_permission.created_at <= timezone.now()

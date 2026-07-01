@@ -128,3 +128,40 @@ class UserGroup(BaseSoftDeleteEnumModel):
 
         verbose_name = _("使用者群組")
         verbose_name_plural = _("使用者群組")
+
+
+class RolePermission(models.Model):
+    """
+    角色權限關係表, 綁定 Role 跟 Permission 關係
+    """
+
+    role = models.ForeignKey(
+        Role,
+        on_delete=models.CASCADE,
+        verbose_name=_("角色"),
+    )
+
+    permission = models.ForeignKey(
+        Permission,
+        on_delete=models.CASCADE,
+        verbose_name=_("權限"),
+    )
+
+    created_at = models.DateTimeField(_("建立時間"), auto_now_add=True)
+    updated_at = models.DateTimeField(_("更新時間"), auto_now=True)
+
+    # pylint: disable=too-few-public-methods
+    class Meta:
+        """
+        Meta 設定: 定義顯示名稱與唯一性約束
+        """
+
+        ordering = ["id"]
+        verbose_name = _("角色權限")
+        verbose_name_plural = _("角色權限")
+
+        # 限制外鍵組合唯一性
+        unique_together = ["role", "permission"]
+
+    def __str__(self):
+        return f"{self.role.name}-{self.permission.name}"
