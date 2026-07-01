@@ -16,6 +16,7 @@ from maiagent.permissions.models import Permission
 from maiagent.permissions.models import Role
 from maiagent.permissions.models import RolePermission
 from maiagent.permissions.models import UserGroup
+from maiagent.permissions.models import UserGroupRole
 
 
 @pytest.mark.django_db
@@ -355,3 +356,95 @@ class TestRolePermissionModel:
         assert role_permission.created_at is not None
         assert role_permission.updated_at is not None
         assert role_permission.created_at <= timezone.now()
+
+
+@pytest.mark.django_db
+class TestUserGroupRoleModel:
+    """
+    測試群組角色模型
+    """
+
+    role_class = Role
+    side_class = GroupSide
+    post_class = GroupPost
+    user_group_class = UserGroup
+    user_group_role_class = UserGroupRole
+
+    SIDE_NAME = "內部"
+    SIDE_CODE = "internal"
+    POST_NAME = "客服人員"
+    POST_CODE = "agent"
+
+    ROLE_NAME = "管理者"
+    ROLE_CODE = "admin"
+    GROUP_NAME = "客服"
+    GROUP_CODE = "customer_service"
+
+    def _create_user_group_and_role(self):
+        """
+        建立測試用的 user group 與 role
+        """
+
+        side = self.side_class.objects.create(name=self.SIDE_NAME, code=self.SIDE_CODE)
+        post = self.post_class.objects.create(name=self.POST_NAME, code=self.POST_CODE)
+
+        user_group = self.user_group_class.objects.create(
+            name=self.GROUP_NAME,
+            code=self.GROUP_CODE,
+            side=side,
+            post=post,
+        )
+
+        role = self.role_class.objects.create(
+            name=self.ROLE_NAME,
+            code=self.ROLE_CODE,
+        )
+
+        return user_group, role
+
+    def test_can_create_user_group_role(self):
+        """
+        測試指派群組角色
+        """
+
+        user_group, role = self._create_user_group_and_role()
+        user_group_role = self.user_group_role_class.objects.create(
+            user_group=user_group,
+            role=role,
+        )
+
+        assert user_group_role.id is not None
+        assert user_group_role.user_group == user_group
+        assert user_group_role.role == role
+
+    def test_user_group_and_role_combination_must_be_unique(self):
+        """
+        測試相同的 role 與 user group 組合不可重複建立
+        """
+
+        user_group, role = self._create_user_group_and_role()
+        self.user_group_role_class.objects.create(
+            user_group=user_group,
+            role=role,
+        )
+
+        with pytest.raises(IntegrityError):
+            self.user_group_role_class.objects.create(
+                user_group=user_group,
+                role=role,
+            )
+
+    def test_created_at_and_updated_at_are_auto_generated(self):
+        """
+        測試創建時間與更新時間資料是自動建立
+        """
+
+        user_group, role = self._create_user_group_and_role()
+        user_group_role = self.user_group_role_class.objects.create(
+            user_group=user_group,
+            role=role,
+        )
+
+        assert user_group_role.created_at is not None
+        assert user_group_role.updated_at is not None
+        assert user_group_role.created_at <= timezone.now()

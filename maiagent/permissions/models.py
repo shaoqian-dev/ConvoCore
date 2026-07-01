@@ -165,3 +165,40 @@ class RolePermission(models.Model):
 
     def __str__(self):
         return f"{self.role.name}-{self.permission.name}"
+
+
+class UserGroupRole(models.Model):
+    """
+    群組角色關係表, 綁定 UserGroup 跟 Role 關係
+    """
+
+    user_group = models.ForeignKey(
+        UserGroup,
+        on_delete=models.CASCADE,
+        verbose_name=_("群組"),
+    )
+
+    role = models.ForeignKey(
+        Role,
+        on_delete=models.CASCADE,
+        verbose_name=_("角色"),
+    )
+
+    created_at = models.DateTimeField(_("建立時間"), auto_now_add=True)
+    updated_at = models.DateTimeField(_("更新時間"), auto_now=True)
+
+    # pylint: disable=too-few-public-methods
+    class Meta:
+        """
+        Meta 設定: 定義顯示名稱與唯一性約束
+        """
+
+        ordering = ["id"]
+        verbose_name = _("群組角色")
+        verbose_name_plural = _("群組角色")
+
+        # 限制外鍵組合唯一性
+        unique_together = ["user_group", "role"]
+
+    def __str__(self):
+        return f"{self.user_group.name}-{self.role.name}"
