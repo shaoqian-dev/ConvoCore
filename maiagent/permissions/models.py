@@ -7,6 +7,8 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 from maiagent.core.models import BaseSoftDeleteEnumModel
+from maiagent.core.models import GroupPost
+from maiagent.core.models import GroupSide
 
 
 class Module(BaseSoftDeleteEnumModel):
@@ -78,6 +80,8 @@ class Permission(BaseSoftDeleteEnumModel):
 
         verbose_name = _("權限")
         verbose_name_plural = _("權限")
+
+        # 限制外鍵組合唯一性
         unique_together = ["module", "action"]
 
     def save(
@@ -97,3 +101,30 @@ class Permission(BaseSoftDeleteEnumModel):
             self.code = f"{self.module.code}_{self.action.code}"
 
         super().save(*args, **kwargs)
+
+
+class UserGroup(BaseSoftDeleteEnumModel):
+    """
+    使用者群組, 綁定 Side 跟 Post
+    """
+
+    side = models.ForeignKey(
+        GroupSide,
+        on_delete=models.CASCADE,
+        verbose_name=_("群組方"),
+    )
+
+    post = models.ForeignKey(
+        GroupPost,
+        on_delete=models.CASCADE,
+        verbose_name=_("群組職位"),
+    )
+
+    # pylint: disable=too-few-public-methods
+    class Meta(BaseSoftDeleteEnumModel.Meta):
+        """
+        Meta 設定: 定義顯示名稱與唯一性約束
+        """
+
+        verbose_name = _("使用者群組")
+        verbose_name_plural = _("使用者群組")
