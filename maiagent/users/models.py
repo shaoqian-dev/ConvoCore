@@ -12,6 +12,7 @@ from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
 from maiagent.core.models import AccountStatus
+from maiagent.core.models import LoginType
 
 
 class User(AbstractUser):
@@ -48,3 +49,41 @@ class User(AbstractUser):
 
         """
         return reverse("users:detail", kwargs={"username": self.username})
+
+
+class UserToken(models.Model):
+    """
+    使用者登入資訊表
+    """
+
+    user = models.ForeignKey(
+        "users.User",
+        on_delete=models.CASCADE,
+        verbose_name=_("使用者"),
+    )
+
+    login_type = models.ForeignKey(
+        LoginType,
+        on_delete=models.CASCADE,
+        verbose_name=_("登入方式"),
+    )
+
+    device = models.CharField(_("使用裝置"), max_length=100, blank=True, default="")
+    ip_address = models.CharField(_("IP位置"), max_length=45, blank=True, default="")
+    is_active = models.BooleanField(_("是否有效"), default=True)
+    expired_at = models.DateTimeField(_("過期時間"), null=True, blank=True)
+    created_at = models.DateTimeField(_("建立時間"), auto_now_add=True)
+    updated_at = models.DateTimeField(_("更新時間"), auto_now=True)
+
+    # pylint: disable=too-few-public-methods
+    class Meta:
+        """
+        Meta 設定: 定義顯示名稱
+        """
+
+        ordering = ["id"]
+        verbose_name = _("使用者登入資訊")
+        verbose_name_plural = _("使用者登入資訊")
+
+    def __str__(self):
+        return f"{self.user.username}-{self.login_type.name}"
