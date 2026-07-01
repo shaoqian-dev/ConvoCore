@@ -3,7 +3,9 @@
 Writer: Qian
 """
 
+from django.contrib.auth import get_user_model
 from django.db import models
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from maiagent.core.models import BaseSoftDeleteEnumModel
@@ -202,3 +204,42 @@ class UserGroupRole(models.Model):
 
     def __str__(self):
         return f"{self.user_group.name}-{self.role.name}"
+
+
+class UserGroupMembership(models.Model):
+    """
+    群組成員關係表, 綁定 User 跟 UserGroup 關係
+    """
+
+    user = models.ForeignKey(
+        get_user_model(),
+        on_delete=models.CASCADE,
+        verbose_name=_("使用者"),
+    )
+
+    user_group = models.ForeignKey(
+        UserGroup,
+        on_delete=models.CASCADE,
+        verbose_name=_("群組"),
+    )
+
+    joined_at = models.DateTimeField(_("加入時間"), default=timezone.now)
+    is_active = models.BooleanField(_("是否啟用"), default=True)
+    created_at = models.DateTimeField(_("建立時間"), auto_now_add=True)
+    updated_at = models.DateTimeField(_("更新時間"), auto_now=True)
+
+    # pylint: disable=too-few-public-methods
+    class Meta:
+        """
+        Meta 設定: 定義顯示名稱與唯一性約束
+        """
+
+        ordering = ["id"]
+        verbose_name = _("群組成員")
+        verbose_name_plural = _("群組成員")
+
+        # 限制外鍵組合唯一性
+        unique_together = ["user", "user_group"]
+
+    def __str__(self):
+        return f"{self.user.name}-{self.user_group.name}"

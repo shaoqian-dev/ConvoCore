@@ -16,7 +16,9 @@ from maiagent.permissions.models import Permission
 from maiagent.permissions.models import Role
 from maiagent.permissions.models import RolePermission
 from maiagent.permissions.models import UserGroup
+from maiagent.permissions.models import UserGroupMembership
 from maiagent.permissions.models import UserGroupRole
+from maiagent.users.tests.factories import UserFactory
 
 
 @pytest.mark.django_db
@@ -448,3 +450,103 @@ class TestUserGroupRoleModel:
         assert user_group_role.created_at is not None
         assert user_group_role.updated_at is not None
         assert user_group_role.created_at <= timezone.now()
+
+
+@pytest.mark.django_db
+class TestUserGroupMembershipModel:
+    """
+    測試群組組員模型
+    """
+
+    side_class = GroupSide
+    post_class = GroupPost
+    user_group_class = UserGroup
+    user_group_membership_class = UserGroupMembership
+
+    SIDE_NAME = "內部"
+    SIDE_CODE = "internal"
+    POST_NAME = "客服人員"
+    POST_CODE = "agent"
+
+    GROUP_NAME = "客服"
+    GROUP_CODE = "customer_service"
+
+    def _create_user_and_group(self):
+        """
+        建立測試用的使用者與群組
+        """
+
+        user = UserFactory()
+
+        side = self.side_class.objects.create(name=self.SIDE_NAME, code=self.SIDE_CODE)
+        post = self.post_class.objects.create(name=self.POST_NAME, code=self.POST_CODE)
+
+        user_group = self.user_group_class.objects.create(
+            name=self.GROUP_NAME,
+            code=self.GROUP_CODE,
+            side=side,
+            post=post,
+        )
+
+        return user, user_group
+
+    def test_can_create_user_group_role(self):
+        """
+        測試建立群組成員
+        """
+
+        user, user_group = self._create_user_and_group()
+        obj = self.user_group_membership_class.objects.create(
+            user=user,
+            user_group=user_group,
+        )
+
+        assert obj.id is not None
+        assert obj.user == user
+        assert obj.user_group == user_group
+
+    def test_user_and_user_group_must_be_unique(self):
+        """
+        測試相同的 user 與 user group 組合不可重複建立
+        """
+
+        user, user_group = self._create_user_and_group()
+        self.user_group_membership_class.objects.create(
+            user=user,
+            user_group=user_group,
+        )
+
+        with pytest.raises(IntegrityError):
+            self.user_group_membership_class.objects.create(
+                user=user,
+                user_group=user_group,
+            )
+
+    def test_time_columns_are_auto_generated(self):
+        """
+        測試創建時間, 更新時間, 加入時間資料是自動建立
+        """
+
+        user, user_group = self._create_user_and_group()
+        obj = self.user_group_membership_class.objects.create(
+            user=user,
+            user_group=user_group,
+        )
+
+        assert obj.created_at is not None
+        assert obj.updated_at is not None
+        assert obj.joined_at is not None
+        assert obj.created_at <= timezone.now()
+
+    def test_is_active_defaults_to_true(self):
+        """
+        測試啟用狀態預設為 True
+        """
+
+        user, user_group = self._create_user_and_group()
+        obj = self.user_group_membership_class.objects.create(
+            user=user,
+            user_group=user_group,
+        )
+
+        assert obj.is_active is True
