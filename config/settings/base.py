@@ -90,6 +90,7 @@ LOCAL_APPS = [
     "maiagent.core",
     "maiagent.permissions",
     "maiagent.ai_modules",
+    "maiagent.conversations",
     # Your stuff: custom apps go here
 ]
 # https://docs.djangoproject.com/en/dev/ref/settings/#installed-apps
