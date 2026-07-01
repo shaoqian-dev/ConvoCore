@@ -6,6 +6,9 @@ Writer: Qian
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
+from maiagent.core.models import BaseSoftDeleteEnumModel
+from maiagent.core.models import RoutingStrategy
+
 
 class AIModule(models.Model):
     """
@@ -36,3 +39,24 @@ class AIModule(models.Model):
 
     def __str__(self):
         return str(self.name)
+
+
+class Scene(BaseSoftDeleteEnumModel):
+    """
+    場景設置
+    """
+
+    routing_strategy = models.ForeignKey(
+        RoutingStrategy,
+        on_delete=models.CASCADE,
+        verbose_name=_("路由策略"),
+    )
+
+    # pylint: disable=too-few-public-methods
+    class Meta(BaseSoftDeleteEnumModel.Meta):
+        """
+        Meta 設定: 定義顯示名稱與唯一性約束
+        """
+
+        verbose_name = _("場景設置")
+        verbose_name_plural = _("場景設置")
