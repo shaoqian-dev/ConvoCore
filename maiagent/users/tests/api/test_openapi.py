@@ -23,7 +23,7 @@ def test_api_docs_accessible_by_admin(admin_client):
 def test_api_docs_not_accessible_by_anonymous_users(client):
     """
     測試匿名使用者無法存取 API 文件
-    JWT 認證模式下，未提供 token 的請求回傳 401 Unauthorized
+    JWT 認證模式下, 未提供 token 的請求回傳 401 Unauthorized
     """
 
     url = reverse("api-docs")
