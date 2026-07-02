@@ -135,6 +135,7 @@ lint.select = [
   "YTT",
 ]
 lint.ignore = [
+  "EXE001",  # Shebang is present but file is not executable (Windows/Docker issue)
   "EXE002",  # The file is executable but no shebang is present (Windows/Docker volume mount issue)
   "PLC0415", # import should be at top-level (Celery tasks need deferred imports)
   "RUF012",  # Mutable class attributes should be annotated with `typing.ClassVar`
