@@ -161,7 +161,12 @@ class TestMessageAdmin:
         )
 
         status = ConversationStatus.objects.create(name="處理中", code="processing")
-        conversation = Conversation.objects.create(user=user, scene=scene, status=status)
+        conversation = Conversation.objects.create(
+            user=user,
+            scene=scene,
+            status=status,
+        )
+
         role = MessageRole.objects.create(name="使用者", code="user")
         obj = Message.objects.create(
             conversation=conversation,

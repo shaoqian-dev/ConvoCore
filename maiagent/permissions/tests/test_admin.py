@@ -197,7 +197,11 @@ class TestPermissionAdmin:
         module = Module.objects.create(name="對話管理", code="conversation")
         action = Action.objects.create(name="新增", code="create")
         obj = Permission.objects.create(module=module, action=action)
-        url = reverse("admin:permissions_permission_change", kwargs={"object_id": obj.pk})
+        url = reverse(
+            "admin:permissions_permission_change",
+            kwargs={"object_id": obj.pk},
+        )
+
         response = admin_client.get(url)
         assert response.status_code == HTTPStatus.OK
 
@@ -327,6 +331,10 @@ class TestUserGroupAdmin:
         side = GroupSide.objects.create(name="內部", code="internal")
         post = GroupPost.objects.create(name="客服專員", code="agent")
         obj = UserGroup.objects.create(name="客服", code="cs", side=side, post=post)
-        url = reverse("admin:permissions_usergroup_change", kwargs={"object_id": obj.pk})
+        url = reverse(
+            "admin:permissions_usergroup_change",
+            kwargs={"object_id": obj.pk},
+        )
+
         response = admin_client.get(url)
         assert response.status_code == HTTPStatus.OK

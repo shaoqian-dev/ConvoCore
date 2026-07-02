@@ -29,6 +29,14 @@ class TestConversationAPI:
         """
 
         # pylint: disable=attribute-defined-outside-init
+        # pylint: disable=import-outside-toplevel
+
+        from maiagent.core.models import MessageRole
+
+        self.user_role = MessageRole.objects.create(
+            name="使用者",
+            code="user",
+        )
 
         self.client = APIClient()
         self.user = UserFactory()
