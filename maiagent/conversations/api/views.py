@@ -15,6 +15,7 @@ from rest_framework.viewsets import GenericViewSet
 from maiagent.conversations.api.serializers import ConversationSerializer
 from maiagent.conversations.api.serializers import SendMessageSerializer
 from maiagent.conversations.models import Conversation
+from maiagent.conversations.models import Message
 
 
 class ConversationViewSet(
@@ -64,13 +65,35 @@ class ConversationViewSet(
         送出訊息, 觸發 Celery 非同步任務
         """
 
-        _ = self.get_object()
+        _ = pk
+
+        conversation = self.get_object()
         serializer = SendMessageSerializer(data=request.data)
 
         if serializer.is_valid():
-            # TODO: 建立 Message 並觸發 Celery task
+
+            # pylint: disable=import-outside-toplevel
+            from maiagent.conversations.tasks import generate_ai_response
+            from maiagent.core.models import MessageRole
+
+            # 取得 user role
+            user_role = MessageRole.objects.get(code="user")
+
+            # 建立使用者訊息
+            message = Message.objects.create(
+                conversation=conversation,
+                role=user_role,
+                content=serializer.validated_data["content"],
+            )
+
+            # 觸發 Celery 非同步任務
+            generate_ai_response.delay(conversation.id, message.id)
+
             return Response(
-                {"detail": "訊息已送出, 等待 AI 回覆"},
+                {
+                    "detail": "訊息已送出, 等待 AI 回覆",
+                    "message_id": message.id,
+                },
                 status=status.HTTP_202_ACCEPTED,
             )
 
