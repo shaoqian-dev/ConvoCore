@@ -120,11 +120,15 @@ class TestEventLogModel:
             code=self.LEVEL_CODE,
         )
 
-        return self.event_log_class.objects.create(
-            level=log_level,
-            source=event_source,
-            message=self.MESSAGE,
-        ), event_source, log_level
+        return (
+            self.event_log_class.objects.create(
+                level=log_level,
+                source=event_source,
+                message=self.MESSAGE,
+            ),
+            event_source,
+            log_level,
+        )
 
     def test_can_create_modify_log(self):
         """

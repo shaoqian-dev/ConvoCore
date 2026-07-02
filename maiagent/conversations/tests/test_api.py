@@ -112,15 +112,21 @@ class TestConversationAPI:
 
         self.client.force_authenticate(user=self.user)
         url = reverse("api:conversation-list")
-        response = self.client.post(url, {
-            "scene": self.scene.id,
-            "status": self.status.id,
-        })
+        response = self.client.post(
+            url,
+            {
+                "scene": self.scene.id,
+                "status": self.status.id,
+            },
+        )
 
         assert response.status_code == status.HTTP_201_CREATED
-        assert Conversation.objects.filter(
-            user=self.user,
-        ).count() == self.EXPECTED_CONVERSATION_COUNT
+        assert (
+            Conversation.objects.filter(
+                user=self.user,
+            ).count()
+            == self.EXPECTED_CONVERSATION_COUNT
+        )
 
     def test_can_retrieve_own_conversation(self):
         """

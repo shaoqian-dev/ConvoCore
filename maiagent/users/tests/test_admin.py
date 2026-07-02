@@ -15,13 +15,13 @@ class TestUserAdmin:
     """
     測試管理者
     """
+
     # pylint: disable=import-outside-toplevel
 
     def test_changelist(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試變更清單
         """
@@ -31,10 +31,9 @@ class TestUserAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_search(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試搜索
         """
@@ -44,10 +43,9 @@ class TestUserAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_add(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試新增
         """
@@ -68,10 +66,9 @@ class TestUserAdmin:
         assert User.objects.filter(username="test").exists()
 
     def test_view_user(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試檢視使用者
         """
@@ -83,9 +80,9 @@ class TestUserAdmin:
 
     @pytest.fixture
     def _force_allauth(
-            self,
-            settings,
-        ):
+        self,
+        settings,
+    ):
 
         settings.DJANGO_ADMIN_FORCE_ALLAUTH = True
         # Reload the admin module to apply the setting change
@@ -97,11 +94,10 @@ class TestUserAdmin:
     @pytest.mark.django_db
     @pytest.mark.usefixtures("_force_allauth")
     def test_allauth_login(
-            self,
-            rf,
-            settings,
-        ):
-
+        self,
+        rf,
+        settings,
+    ):
         """
         測試所有權限登入
         """

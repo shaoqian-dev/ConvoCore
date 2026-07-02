@@ -87,11 +87,10 @@ class Permission(BaseSoftDeleteEnumModel):
         unique_together = ["module", "action"]
 
     def save(
-            self,
-            *args,
-            **kwargs,
-        ):
-
+        self,
+        *args,
+        **kwargs,
+    ):
         """
         儲存前自動組合 name 與 code
         """

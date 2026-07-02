@@ -55,11 +55,16 @@ class TestConversationModel:
             code=self.STATUS_CODE,
         )
 
-        return self.conversation_class.objects.create(
-            user=user,
-            scene=scene,
-            status=conversation_status,
-        ), user, scene, conversation_status
+        return (
+            self.conversation_class.objects.create(
+                user=user,
+                scene=scene,
+                status=conversation_status,
+            ),
+            user,
+            scene,
+            conversation_status,
+        )
 
     def test_can_create_conversation(self):
         """
@@ -169,11 +174,15 @@ class TestMessageModel:
             code=self.ROLE_CODE,
         )
 
-        return self.message_class.objects.create(
-            conversation=conversation,
-            role=role,
-            content=self.TEST_CONTENT,
-        ), conversation, role
+        return (
+            self.message_class.objects.create(
+                conversation=conversation,
+                role=role,
+                content=self.TEST_CONTENT,
+            ),
+            conversation,
+            role,
+        )
 
     def test_can_create_message(self):
         """

@@ -58,6 +58,7 @@ class ConversationSerializer(serializers.ModelSerializer):
         ]
         read_only_fields = ["created_at", "updated_at"]
 
+
 # pylint: disable=abstract-method
 class SendMessageSerializer(serializers.Serializer):
     """

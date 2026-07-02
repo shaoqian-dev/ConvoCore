@@ -30,10 +30,9 @@ class ModifyLogAdmin(admin.ModelAdmin):
     readonly_fields = ["before", "after", "created_at", "updated_at"]
 
     def has_add_permission(
-            self,
-            request,
-        ):
-
+        self,
+        request,
+    ):
         """
         拒絕手動新增
         """
@@ -56,10 +55,9 @@ class EventLogAdmin(admin.ModelAdmin):
     readonly_fields = ["created_at", "updated_at"]
 
     def has_add_permission(
-            self,
-            request,
-        ):
-
+        self,
+        request,
+    ):
         """
         拒絕手動新增
         """

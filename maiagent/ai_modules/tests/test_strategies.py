@@ -53,5 +53,6 @@ class TestStrategie:
         """
 
         for code, strategy_class in STRATEGY_MAP.items():
-            assert issubclass(strategy_class, BaseAIStrategy), \
+            assert issubclass(strategy_class, BaseAIStrategy), (
                 f"{code} 的 strategy class 不是 BaseAIStrategy 的子類別"
+            )
