@@ -19,6 +19,7 @@
 3. 當管理員異動角色權限時，批次將受影響使用者的 token 加入黑名單，強制重新登入
 
 ### 設計說明
+
 ```
 使用者登入
 └── 計算完整權限清單（User → UserGroup → Role → Permission）
@@ -26,7 +27,7 @@
 
 每次 API 請求
 └── 解析 JWT payload 取得權限清單
-└── 不需要查詢資料庫
+└── 不需要查詢資料庫，效能好
 
 管理員異動 RolePermission
 └── 找出所有受影響的使用者
@@ -53,6 +54,10 @@
 ### 目標
 將自訂 Permission 系統整合進 Django Admin，
 讓不同職責的管理人員只能操作自己負責的模組。
+
+### 預期結果
+- 客服主管只能查看對話記錄，無法修改系統設定
+- 系統管理員才能修改 AI 模型、場景設定
 
 ### 請求支援內容
 - 設計 Admin 權限控制機制
@@ -89,6 +94,7 @@
 改用 WebSocket 即時推送 AI 回覆結果給前端，提升使用者體驗。
 
 ### 設計說明
+
 ```
 Celery Task 完成
 └── 透過 Django Channels 的 Channel Layer
@@ -103,41 +109,24 @@ Celery Task 完成
 
 ---
 
-## TICKET-005：關鍵字索引優化
+## TICKET-005：關鍵字索引優化（引入 Elasticsearch）
 
 **優先度：Low**
 
 ### 背景
-目前對話記錄的全文搜尋使用 PostgreSQL 的 `icontains`，
-資料量大時會全表掃描，效能較差。
+目前全文搜尋使用 PostgreSQL pg_trgm Trigram 搜尋，
+對於大資料量或需要更精準的語意搜尋時，可考慮引入 Elasticsearch。
 
 ### 目標
-為 `Message.content` 欄位建立 PostgreSQL GIN 索引，
-提升全文搜尋效能。
-
-### 設計說明
-```python
-# 建立 GIN 索引
-class Message(models.Model):
-    content = models.TextField()
-
-    class Meta:
-        indexes = [
-            GinIndex(
-                SearchVector("content", config="english"),
-                name="message_content_gin_idx"
-            )
-        ]
-
-# 使用全文搜尋
-Message.objects.annotate(
-    search=SearchVector("content")
-).filter(search=SearchQuery("關鍵字"))
-```
+引入 Elasticsearch 提供更強大的全文搜尋能力：
+- 更精準的相關性排序
+- 支援同義詞、詞幹還原
+- 更好的中文分詞（搭配 IK Analyzer）
 
 ### 請求支援內容
-- 建立 GIN 索引 migration
-- 更新 Message 搜尋 API 使用 SearchVector
+- 評估引入 Elasticsearch 的影響範圍
+- 設計 Django 與 Elasticsearch 的同步機制（django-elasticsearch-dsl）
+- 實作搜尋 API 切換
 
 ---
 
@@ -187,6 +176,7 @@ Conversation 建立後，自動取第一則訊息的前 20 字作為名稱。
 並在 Conversation、Scene 等表加上租戶欄位。
 
 ### 設計說明
+
 ```
 Organization 表
 └── 每個客戶企業對應一筆記錄
