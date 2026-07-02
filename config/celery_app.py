@@ -16,10 +16,14 @@ app.config_from_object("django.conf:settings", namespace="CELERY")
 
 
 @setup_logging.connect
-def config_loggers(*args, **kwargs):
-    from logging.config import dictConfig  # noqa: PLC0415
+def config_loggers(
+        *args,
+        **kwargs,
+    ):
 
-    from django.conf import settings  # noqa: PLC0415
+    from logging.config import dictConfig
+
+    from django.conf import settings
 
     dictConfig(settings.LOGGING)
 

@@ -1,0 +1,134 @@
+[
+  {
+    "model": "core.loglevel",
+    "pk": 1,
+    "fields": {
+      "name": "資訊",
+      "code": "info",
+      "description": "",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "core.loglevel",
+    "pk": 2,
+    "fields": {
+      "name": "警告",
+      "code": "warning",
+      "description": "",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "core.loglevel",
+    "pk": 3,
+    "fields": {
+      "name": "錯誤",
+      "code": "error",
+      "description": "",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "core.eventsource",
+    "pk": 1,
+    "fields": {
+      "name": "Celery",
+      "code": "celery",
+      "description": "",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "core.eventsource",
+    "pk": 2,
+    "fields": {
+      "name": "API",
+      "code": "api",
+      "description": "",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "core.eventsource",
+    "pk": 3,
+    "fields": {
+      "name": "系統",
+      "code": "system",
+      "description": "",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "core.messagerole",
+    "pk": 1,
+    "fields": {
+      "name": "使用者",
+      "code": "user",
+      "description": "",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "core.messagerole",
+    "pk": 2,
+    "fields": {
+      "name": "助理",
+      "code": "assistant",
+      "description": "",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "core.conversationstatus",
+    "pk": 1,
+    "fields": {
+      "name": "待處理",
+      "code": "pending",
+      "description": "",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "core.conversationstatus",
+    "pk": 2,
+    "fields": {
+      "name": "處理中",
+      "code": "processing",
+      "description": "",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "core.conversationstatus",
+    "pk": 3,
+    "fields": {
+      "name": "已完成",
+      "code": "completed",
+      "description": "",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "core.conversationstatus",
+    "pk": 4,
+    "fields": {
+      "name": "失敗",
+      "code": "failed",
+      "description": "",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  }
+]

@@ -4,7 +4,7 @@ Writer: Qian
 """
 
 import pytest
-from unittest.mock import patch
+from django.core.management import call_command
 
 from maiagent.ai_modules.models import AIModule
 from maiagent.ai_modules.models import Scene
@@ -18,34 +18,40 @@ from maiagent.core.models import RoutingStrategy
 from maiagent.users.tests.factories import UserFactory
 
 
-@pytest.mark.django_db
+@pytest.mark.django_db(transaction=True)
 class TestCeleryTask:
     """
     測試背景任務
     """
+
+    # pylint: disable=no-value-for-parameter
+
+    @pytest.fixture(autouse=True)
+    def load_fixtures(self):
+        """
+        載入資料
+        """
+
+        call_command("loaddata", "maiagent/fixtures/initial_data.json")
 
     def _create_conversation_with_message(self):
         """
         建立測試用的對話與使用者訊息
         """
 
-        # 建立使用者
         user = UserFactory()
 
-        # 建立路由策略
         routing_strategy = RoutingStrategy.objects.create(
             name="固定",
             code="fixed",
         )
 
-        # 建立場警
         scene = Scene.objects.create(
             name="客服",
             code="customer_service",
             routing_strategy=routing_strategy,
         )
 
-        # 建立AI模組
         ai_module = AIModule.objects.create(
             name="Mock AI",
             code="mock",
@@ -54,7 +60,6 @@ class TestCeleryTask:
             is_default=True,
         )
 
-        # 設置場景與AI模組關係
         SceneAIModule.objects.create(
             scene=scene,
             ai_module=ai_module,
@@ -62,42 +67,19 @@ class TestCeleryTask:
             priority=1,
         )
 
-        # 建立處理狀態
-        processing_status = ConversationStatus.objects.create(
-            name="處理中",
-            code="processing",
-        )
+        processing_status = ConversationStatus.objects.get(code="processing")
+        user_role = MessageRole.objects.get(code="user")
 
-        # 設置完成狀態
-        ConversationStatus.objects.create(
-            name="已完成",
-            code="completed",
-        )
-
-        # 建立訊息角色
-        user_role = MessageRole.objects.create(
-            name="使用者",
-            code="user",
-        )
-
-        # 建立角色
-        MessageRole.objects.create(
-            name="助理",
-            code="assistant",
-        )
-
-        # 建立對話
         conversation = Conversation.objects.create(
             user=user,
             scene=scene,
             status=processing_status,
         )
 
-        # 建立訊息
         message = Message.objects.create(
             conversation=conversation,
             role=user_role,
-            content="你好，請問有什麼可以幫助你？",
+            content="你好, 請問有什麼可以幫助你?",
         )
 
         return conversation, message
