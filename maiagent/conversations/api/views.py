@@ -3,6 +3,7 @@
 Writer: Qian
 """
 
+from django.contrib.postgres.search import TrigramSimilarity
 from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.mixins import CreateModelMixin
@@ -13,6 +14,7 @@ from rest_framework.response import Response
 from rest_framework.viewsets import GenericViewSet
 
 from maiagent.conversations.api.serializers import ConversationSerializer
+from maiagent.conversations.api.serializers import MessageSearchSerializer
 from maiagent.conversations.api.serializers import SendMessageSerializer
 from maiagent.conversations.models import Conversation
 from maiagent.conversations.models import Message
@@ -98,3 +100,36 @@ class ConversationViewSet(
             )
 
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+    @action(detail=False, methods=["get"], url_path="search")
+    def search(
+            self,
+            request,
+        ):
+
+        """
+        全文搜尋對話訊息 (Trigram 相似度搜尋 )
+        """
+
+        keyword = request.query_params.get("q", "").strip()
+
+        if not keyword:
+            return Response(
+                {"detail": "請提供搜尋關鍵字 q"},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        messages = (
+            Message.objects.filter(
+                conversation__user=request.user,
+                conversation__is_deleted=False,
+                is_deleted=False,
+            )
+            .annotate(similarity=TrigramSimilarity("content", keyword))
+            .filter(similarity__gt=0.1)
+            .order_by("-similarity")
+            .select_related("conversation", "role")
+        )
+
+        serializer = MessageSearchSerializer(messages, many=True)
+        return Response(serializer.data, status=status.HTTP_200_OK)

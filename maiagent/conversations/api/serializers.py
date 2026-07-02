@@ -65,3 +65,23 @@ class SendMessageSerializer(serializers.Serializer):
     """
 
     content = serializers.CharField()
+
+
+class MessageSearchSerializer(serializers.ModelSerializer):
+    """
+    訊息搜尋結果序列化器
+    """
+
+    conversation_id = serializers.IntegerField(source="conversation.id")
+    conversation_name = serializers.CharField(source="conversation.name")
+
+    class Meta:
+        model = Message
+        fields = [
+            "id",
+            "conversation_id",
+            "conversation_name",
+            "role",
+            "content",
+            "created_at",
+        ]

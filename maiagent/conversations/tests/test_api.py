@@ -191,3 +191,60 @@ class TestConversationAPI:
         response = self.client.post(url, {"content": "你好"})
 
         assert response.status_code == status.HTTP_404_NOT_FOUND
+
+    def test_can_search_messages(self):
+        """
+        測試可以搜尋對話訊息
+        """
+
+        # pylint: disable=import-outside-toplevel
+        from maiagent.conversations.models import Message
+        from maiagent.core.models import MessageRole
+
+        role = MessageRole.objects.get(code="user")
+        Message.objects.create(
+            conversation=self.conversation,
+            role=role,
+            content="我想要申請退款",
+        )
+
+        self.client.force_authenticate(user=self.user)
+        url = reverse("api:conversation-search")
+        response = self.client.get(url, {"q": "退款"})
+
+        assert response.status_code == status.HTTP_200_OK
+        assert len(response.data) >= 1
+
+    def test_search_requires_keyword(self):
+        """
+        測試搜尋需要提供關鍵字
+        """
+
+        self.client.force_authenticate(user=self.user)
+        url = reverse("api:conversation-search")
+        response = self.client.get(url)
+
+        assert response.status_code == status.HTTP_400_BAD_REQUEST
+
+    def test_search_cannot_see_other_users_messages(self):
+        """
+        測試搜尋結果強制過濾, 不會看到別人的訊息
+        """
+
+        # pylint: disable=import-outside-toplevel
+        from maiagent.conversations.models import Message
+        from maiagent.core.models import MessageRole
+
+        role = MessageRole.objects.get(code="user")
+        Message.objects.create(
+            conversation=self.other_conversation,
+            role=role,
+            content="我想要申請退款",
+        )
+
+        self.client.force_authenticate(user=self.user)
+        url = reverse("api:conversation-search")
+        response = self.client.get(url, {"q": "退款"})
+
+        assert response.status_code == status.HTTP_200_OK
+        assert len(response.data) == 0
