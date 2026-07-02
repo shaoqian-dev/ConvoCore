@@ -18,15 +18,23 @@ MaiAgent 是一個生成式 AI 自動回覆平台後端系統，
 - 場景管理：根據不同場景選擇對應的 AI 模型與路由策略
 - 多 AI 模型路由：支援權重、優先順序、固定三種路由策略
 - 權限管理：Module + Action 交叉產生細緻的系統權限
+- 全文搜尋：pg_trgm Trigram 相似度搜尋，支援中文模糊搜尋
 
 ### 技術架構
 
 - 後端框架：Django 6.0 + Django REST Framework
-- 資料庫：PostgreSQL
+- 資料庫：PostgreSQL（含 pg_trgm extension）
 - 非同步任務：Celery + Redis
 - 認證：JWT（djangorestframework-simplejwt）
 - API 文件：drf-spectacular（Swagger UI）
 - 容器化：Docker + docker-compose
+
+### 進階功能實作狀態
+
+| 功能 | 狀態 |
+|------|------|
+| 多 AI 模型支援（Strategy Pattern + 路由機制） | ✓ 已實作 |
+| 全文搜尋（pg_trgm Trigram 搜尋） | ✓ 已實作 |
 
 ### 相關文件
 
@@ -161,18 +169,16 @@ docker compose -f docker-compose.local.yml exec django touch maiagent/<app_name>
 
 建立完成後，至 `config/settings/base.py` 將新的 App 加入 `LOCAL_APPS`。
 
-### Celery
+### Celery 監控介面（Flower）
 
-```bash
-# 查看 Celery 監控介面（Flower）
-# http://localhost:5555
+```
+http://localhost:5555
 ```
 
 ### Email 測試（Mailpit）
 
-```bash
-# 查看測試信件
-# http://localhost:8025
+```
+http://localhost:8025
 ```
 
 ---
@@ -199,8 +205,8 @@ maiagent/
 ├── core/           → 共用基礎模組（Enum 類資料表、抽象基底類別）
 ├── permissions/    → 權限系統（Module、Action、Permission、Role、UserGroup）
 ├── users/          → 使用者管理（User、UserToken）
-├── ai_modules/     → AI 模型管理（AIModule、Scene、SceneAIModule）
-├── conversations/  → 對話管理（Conversation、Message）
+├── ai_modules/     → AI 模型管理（AIModule、Scene、SceneAIModule、Strategy Pattern）
+├── conversations/  → 對話管理（Conversation、Message、Celery Task、搜尋 API）
 └── audit/          → 審計日誌（ModifyLog、EventLog）
 ```
 
@@ -236,6 +242,19 @@ STRATEGY_MAP = {
 }
 ```
 
+### 全文搜尋
+
+使用 PostgreSQL pg_trgm Trigram 相似度搜尋：
+
+```
+GET /api/conversations/search/?q=關鍵字
+```
+
+- 支援中文模糊搜尋
+- 相似度門檻 0.1（可調整）
+- 強制過濾，只搜尋自己的對話記錄
+- GIN 索引確保大資料量時效能穩定
+
 ---
 
 ## 待優化項目
@@ -248,7 +267,7 @@ STRATEGY_MAP = {
 | Django Admin 細緻權限控制 | Medium |
 | 硬刪除 API 權限控制 | Medium |
 | WebSocket 即時推送 | Medium |
-| 關鍵字索引優化 | Low |
+| 關鍵字索引優化（Elasticsearch） | Low |
 | PUT endpoint 實作 | Low |
 | Conversation name 自動產生優化 | Low |
 | 多租戶資料隔離 | Low |
