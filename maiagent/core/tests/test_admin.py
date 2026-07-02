@@ -130,7 +130,11 @@ class TestConversationStatusAdmin:
         from maiagent.core.models import ConversationStatus
 
         obj = ConversationStatus.objects.create(name="處理中", code="processing")
-        url = reverse("admin:core_conversationstatus_change", kwargs={"object_id": obj.pk})
+        url = reverse(
+            "admin:core_conversationstatus_change",
+            kwargs={"object_id": obj.pk},
+        )
+
         response = admin_client.get(url)
         assert response.status_code == HTTPStatus.OK
 
