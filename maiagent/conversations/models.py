@@ -4,6 +4,7 @@ Writer: Qian
 """
 
 from django.contrib.auth import get_user_model
+from django.contrib.postgres.indexes import GinIndex
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
@@ -105,6 +106,13 @@ class Message(models.Model):
         ordering = ["id"]
         verbose_name = _("訊息")
         verbose_name_plural = _("訊息")
+        indexes = [
+            GinIndex(
+                fields=["content"],
+                name="message_content_gin_idx",
+                opclasses=["gin_trgm_ops"],
+            ),
+        ]
 
     def __str__(self):
         return f"{self.conversation.name}-{self.role.name}"
