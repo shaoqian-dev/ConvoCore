@@ -23,7 +23,6 @@ urlpatterns = [
     # User management
     path("users/", include("maiagent.users.urls", namespace="users")),
     path("accounts/", include("allauth.urls")),
-
     # jwt
     path("api/auth/token/", TokenObtainPairView.as_view(), name="token_obtain_pair"),
     path("api/auth/token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),

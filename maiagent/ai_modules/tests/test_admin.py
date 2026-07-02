@@ -16,10 +16,9 @@ class TestAIModuleAdmin:
     """
 
     def test_changelist(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試列表頁可以載入
         """
@@ -29,10 +28,9 @@ class TestAIModuleAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_search(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試搜尋功能正常
         """
@@ -42,10 +40,9 @@ class TestAIModuleAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_add(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試新增頁可以載入
         """
@@ -55,10 +52,9 @@ class TestAIModuleAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_view(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試單筆查看頁可以載入
         """
@@ -85,10 +81,9 @@ class TestSceneAdmin:
     """
 
     def test_changelist(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試列表頁可以載入
         """
@@ -98,10 +93,9 @@ class TestSceneAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_search(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試搜尋功能正常
         """
@@ -111,10 +105,9 @@ class TestSceneAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_add(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試新增頁可以載入
         """
@@ -124,10 +117,9 @@ class TestSceneAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_view(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試單筆查看頁可以載入
         """

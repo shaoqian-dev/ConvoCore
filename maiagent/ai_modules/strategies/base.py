@@ -11,10 +11,9 @@ class BaseAIStrategy:
     """
 
     def generate(
-            self,
-            prompt: str,
-        ) -> str:
-
+        self,
+        prompt: str,
+    ) -> str:
         """
         呼叫 AI 模型產生回覆
 

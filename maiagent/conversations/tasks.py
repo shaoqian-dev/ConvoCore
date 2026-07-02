@@ -14,12 +14,11 @@ logger = logging.getLogger(__name__)
 
 
 def _write_event_log(
-        message,
-        level_code,
-        task_id=None,
-        traceback=None,
-    ):
-
+    message,
+    level_code,
+    task_id=None,
+    traceback=None,
+):
     """
     寫入事件日誌至資料庫
     """
@@ -48,11 +47,10 @@ def _write_event_log(
 
 @shared_task(bind=True)
 def generate_ai_response(
-        self,
-        conversation_id: int,
-        message_id: int,
-    ) -> None:
-
+    self,
+    conversation_id: int,
+    message_id: int,
+) -> None:
     """
     非同步呼叫 AI 模型產生回覆
 
@@ -81,10 +79,14 @@ def generate_ai_response(
         )
 
         # 取得場景對應的 AIModule
-        scene_ai_module = SceneAIModule.objects.filter(
-            scene=conversation.scene,
-            is_active=True,
-        ).select_related("ai_module").first()
+        scene_ai_module = (
+            SceneAIModule.objects.filter(
+                scene=conversation.scene,
+                is_active=True,
+            )
+            .select_related("ai_module")
+            .first()
+        )
 
         if not scene_ai_module:
             error_msg = f"Scene {conversation.scene.code} 沒有綁定任何 AIModule"

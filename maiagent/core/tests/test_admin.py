@@ -16,10 +16,9 @@ class TestAccountStatusAdmin:
     """
 
     def test_changelist(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試列表頁可以載入
         """
@@ -29,10 +28,9 @@ class TestAccountStatusAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_search(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試搜尋功能正常
         """
@@ -42,10 +40,9 @@ class TestAccountStatusAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_add(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試新增頁可以載入
         """
@@ -55,10 +52,9 @@ class TestAccountStatusAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_view(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試單筆查看頁可以載入
         """
@@ -79,10 +75,9 @@ class TestConversationStatusAdmin:
     """
 
     def test_changelist(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試列表頁可以載入
         """
@@ -92,10 +87,9 @@ class TestConversationStatusAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_search(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試搜尋功能正常
         """
@@ -105,10 +99,9 @@ class TestConversationStatusAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_add(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試新增頁可以載入
         """
@@ -118,10 +111,9 @@ class TestConversationStatusAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_view(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試單筆查看頁可以載入
         """
@@ -146,10 +138,9 @@ class TestMessageRoleAdmin:
     """
 
     def test_changelist(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試列表頁可以載入
         """
@@ -159,10 +150,9 @@ class TestMessageRoleAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_search(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試搜尋功能正常
         """
@@ -172,10 +162,9 @@ class TestMessageRoleAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_add(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試新增頁可以載入
         """
@@ -185,10 +174,9 @@ class TestMessageRoleAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_view(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試單筆查看頁可以載入
         """
@@ -209,10 +197,9 @@ class TestLoginTypeAdmin:
     """
 
     def test_changelist(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試列表頁可以載入
         """
@@ -222,10 +209,9 @@ class TestLoginTypeAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_search(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試搜尋功能正常
         """
@@ -235,10 +221,9 @@ class TestLoginTypeAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_add(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試新增頁可以載入
         """
@@ -248,10 +233,9 @@ class TestLoginTypeAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_view(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試單筆查看頁可以載入
         """
@@ -272,10 +256,9 @@ class TestLogLevelAdmin:
     """
 
     def test_changelist(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試列表頁可以載入
         """
@@ -285,10 +268,9 @@ class TestLogLevelAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_search(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試搜尋功能正常
         """
@@ -298,10 +280,9 @@ class TestLogLevelAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_add(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試新增頁可以載入
         """
@@ -311,10 +292,9 @@ class TestLogLevelAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_view(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試單筆查看頁可以載入
         """
@@ -335,10 +315,9 @@ class TestRoutingStrategyAdmin:
     """
 
     def test_changelist(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試列表頁可以載入
         """
@@ -348,10 +327,9 @@ class TestRoutingStrategyAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_search(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試搜尋功能正常
         """
@@ -361,10 +339,9 @@ class TestRoutingStrategyAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_add(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試新增頁可以載入
         """
@@ -374,10 +351,9 @@ class TestRoutingStrategyAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_view(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試單筆查看頁可以載入
         """
@@ -398,10 +374,9 @@ class TestGroupSideAdmin:
     """
 
     def test_changelist(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試列表頁可以載入
         """
@@ -411,10 +386,9 @@ class TestGroupSideAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_search(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試搜尋功能正常
         """
@@ -424,10 +398,9 @@ class TestGroupSideAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_add(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試新增頁可以載入
         """
@@ -437,10 +410,9 @@ class TestGroupSideAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_view(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試單筆查看頁可以載入
         """
@@ -461,10 +433,9 @@ class TestGroupPostAdmin:
     """
 
     def test_changelist(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試列表頁可以載入
         """
@@ -474,10 +445,9 @@ class TestGroupPostAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_search(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試搜尋功能正常
         """
@@ -487,10 +457,9 @@ class TestGroupPostAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_add(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試新增頁可以載入
         """
@@ -500,10 +469,9 @@ class TestGroupPostAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_view(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試單筆查看頁可以載入
         """
@@ -524,10 +492,9 @@ class TestEventSourceAdmin:
     """
 
     def test_changelist(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試列表頁可以載入
         """
@@ -537,10 +504,9 @@ class TestEventSourceAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_search(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試搜尋功能正常
         """
@@ -550,10 +516,9 @@ class TestEventSourceAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_add(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試新增頁可以載入
         """
@@ -563,10 +528,9 @@ class TestEventSourceAdmin:
         assert response.status_code == HTTPStatus.OK
 
     def test_view(
-            self,
-            admin_client,
-        ):
-
+        self,
+        admin_client,
+    ):
         """
         測試單筆查看頁可以載入
         """

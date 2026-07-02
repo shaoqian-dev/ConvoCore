@@ -21,13 +21,12 @@ from maiagent.conversations.models import Message
 
 
 class ConversationViewSet(
-        CreateModelMixin,
-        ListModelMixin,
-        RetrieveModelMixin,
-        UpdateModelMixin,
-        GenericViewSet,
-    ):
-
+    CreateModelMixin,
+    ListModelMixin,
+    RetrieveModelMixin,
+    UpdateModelMixin,
+    GenericViewSet,
+):
     """
     對話 ViewSet
     """
@@ -46,10 +45,9 @@ class ConversationViewSet(
         ).order_by("-created_at")
 
     def perform_create(
-            self,
-            serializer,
-        ):
-
+        self,
+        serializer,
+    ):
         """
         建立對話時自動帶入當前使用者
         """
@@ -58,11 +56,10 @@ class ConversationViewSet(
 
     @action(detail=True, methods=["post"], url_path="messages")
     def send_message(
-            self,
-            request,
-            pk=None,
-        ):
-
+        self,
+        request,
+        pk=None,
+    ):
         """
         送出訊息, 觸發 Celery 非同步任務
         """
@@ -73,7 +70,6 @@ class ConversationViewSet(
         serializer = SendMessageSerializer(data=request.data)
 
         if serializer.is_valid():
-
             # pylint: disable=import-outside-toplevel
             from maiagent.conversations.tasks import generate_ai_response
             from maiagent.core.models import MessageRole
@@ -103,10 +99,9 @@ class ConversationViewSet(
 
     @action(detail=False, methods=["get"], url_path="search")
     def search(
-            self,
-            request,
-        ):
-
+        self,
+        request,
+    ):
         """
         全文搜尋對話訊息 (Trigram 相似度搜尋 )
         """

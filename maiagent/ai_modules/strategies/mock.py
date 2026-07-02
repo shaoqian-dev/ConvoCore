@@ -13,10 +13,9 @@ class MockStrategy(BaseAIStrategy):
     """
 
     def generate(
-            self,
-            prompt: str,
-        ) -> str:
-
+        self,
+        prompt: str,
+    ) -> str:
         """
         模擬 AI 回覆
         """

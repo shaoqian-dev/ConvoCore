@@ -176,12 +176,16 @@ class TestUserGroupModel:
         side = self.side_class.objects.create(name=self.SIDE_NAME, code=self.SIDE_CODE)
         post = self.post_class.objects.create(name=self.POST_NAME, code=self.POST_CODE)
 
-        return self.group_class.objects.create(
-            name=self.TEST_NAME,
-            code=self.TEST_CODE,
-            side=side,
-            post=post,
-        ), side, post
+        return (
+            self.group_class.objects.create(
+                name=self.TEST_NAME,
+                code=self.TEST_CODE,
+                side=side,
+                post=post,
+            ),
+            side,
+            post,
+        )
 
     def test_can_create_user_group(self):
         """
