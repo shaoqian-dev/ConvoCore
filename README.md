@@ -5,474 +5,260 @@ Gen AI 自動回覆平台後端系統
 [![Built with Cookiecutter Django](https://img.shields.io/badge/built%20with-Cookiecutter%20Django-ff69b4.svg?logo=cookiecutter)](https://github.com/cookiecutter/cookiecutter-django/)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 
-## Settings
+## 專案說明
 
-Moved to [settings](https://cookiecutter-django.readthedocs.io/en/latest/1-getting-started/settings.html).
+MaiAgent 是一個生成式 AI 自動回覆平台後端系統，
+核心功能在於透過 AI 自動回覆使用者的查詢，
+並根據不同場景（客服、知識管理等）使用不同的預設設定與處理邏輯。
 
-## Basic Commands
+### 核心功能
 
-### Setting Up Your Users
+- 對話管理：儲存並管理用戶會話歷史
+- AI 自動回覆：非同步呼叫 AI API 產生回覆（Celery）
+- 場景管理：根據不同場景選擇對應的 AI 模型與路由策略
+- 多 AI 模型路由：支援權重、優先順序、固定三種路由策略
+- 權限管理：Module + Action 交叉產生細緻的系統權限
 
-- To create a **normal user account**, just go to Sign Up and fill out the form. Once you submit it, you'll see a "Verify Your E-mail Address" page. Go to your console to see a simulated email verification message. Copy the link into your browser. Now the user's email should be verified and ready to go.
+### 技術架構
 
-- To create a **superuser account**, use this command:
+- 後端框架：Django 6.0 + Django REST Framework
+- 資料庫：PostgreSQL
+- 非同步任務：Celery + Redis
+- 認證：JWT（djangorestframework-simplejwt）
+- API 文件：drf-spectacular（Swagger UI）
+- 容器化：Docker + docker-compose
 
-      uv run python manage.py createsuperuser
+### 相關文件
 
-For convenience, you can keep your normal user logged in on Chrome and your superuser logged in on Firefox (or similar), so that you can see how the site behaves for both kinds of users.
+- [系統設計說明](docs/DESIGN.md)
+- [優化項目清單](docs/TICKETS.md)
 
-### Type checks
+### API 文件
 
-Running type checks with mypy:
+啟動服務後，可至以下網址查看 API 文件：
 
-    uv run mypy maiagent
+- Swagger UI：http://localhost:8000/api/docs/
+- Schema：http://localhost:8000/api/schema/
 
-### Test coverage
-
-To run the tests, check your test coverage, and generate an HTML coverage report:
-
-    uv run coverage run -m pytest
-    uv run coverage html
-    uv run open htmlcov/index.html
-
-#### Running tests with pytest
-
-    uv run pytest
-
-### Live reloading and Sass CSS compilation
-
-Moved to [Live reloading and SASS compilation](https://cookiecutter-django.readthedocs.io/en/latest/2-local-development/developing-locally.html#using-webpack-or-gulp).
-
-### Celery
-
-This app comes with Celery.
-
-To run a celery worker:
-
-```bash
-cd maiagent
-uv run celery -A config.celery_app worker -l info
-```
-
-Please note: For Celery's import magic to work, it is important _where_ the celery commands are run. If you are in the same folder with _manage.py_, you should be right.
-
-To run [periodic tasks](https://docs.celeryq.dev/en/stable/userguide/periodic-tasks.html), you'll need to start the celery beat scheduler service. You can start it as a standalone process:
-
-```bash
-cd maiagent
-uv run celery -A config.celery_app beat
-```
-
-or you can embed the beat service inside a worker with the `-B` option (not recommended for production use):
-
-```bash
-cd maiagent
-uv run celery -A config.celery_app worker -B -l info
-```
-
-### Email Server
-
-In development, it is often nice to be able to see emails that are being sent from your application. For that reason local SMTP server [Mailpit](https://github.com/axllent/mailpit) with a web interface is available as docker container.
-
-Container mailpit will start automatically when you will run all docker containers.
-Please check [cookiecutter-django Docker documentation](https://cookiecutter-django.readthedocs.io/en/latest/2-local-development/developing-locally-docker.html) for more details how to start all containers.
-
-With Mailpit running, to view messages that are sent by your application, open your browser and go to `http://127.0.0.1:8025`
-
-## Deployment
-
-The following details how to deploy this application.
-
-### Docker
-
-See detailed [cookiecutter-django Docker documentation](https://cookiecutter-django.readthedocs.io/en/latest/3-deployment/deployment-with-docker.html).
+---
 
 ## 環境建置
 
-### Conda 虛擬環境
+### 前置需求
 
-**建立虛擬環境：**
+- [Conda](https://docs.conda.io/en/latest/)
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+- [VS Code](https://code.visualstudio.com/)
+
+### 1. 建立 Conda 虛擬環境
 
 ```bash
+# 建立虛擬環境
 conda create -p ./venv/maiagent python=3.12
-```
 
-**進入虛擬環境：**
-
-```bash
+# 進入虛擬環境
 conda activate ./venv/maiagent
-```
 
-**退出虛擬環境：**
-
-```bash
+# 退出虛擬環境
 conda deactivate
 ```
 
-### 設置cookiecutter
-```bash
-pip install cookiecutter
-```
+### 2. 安裝套件
 
-**調用cookiecutter-django**
-```bash
-cookiecutter https://github.com/cookiecutter/cookiecutter-django
-```
-
-* project_name: MaiAgent
-* project_slug: maiagent
-* description: Gen AI 自動回覆平台後端系統
-* author_name: Qian
-* domain_name: example.com
-* email: wood123487@gmail.com
-* version: 0.1.0
-
-- open_source_license              → 選 Not open source（私用專案）
-- username_type                    → username
-- timezone                         → Asia/Taipei
-- windows                          → y（你在 Windows 開發）
-- editor                           → VSCode
-- use_docker                       → y
-- postgresql_version               → 18
-- cloud_provider                   → None
-- mail_service                     → Mailgun（或其他，預設即可，反正先不會真的用到）
-- rest_api                         → DRF
-- use_async                        → n
-- frontend_pipeline                → None（不需要前端建置工具，重點在後端）
-- use_celery                       → y
-- use_mailpit                      → y（開發測試 email）
-- use_sentry                       → n（先不用，列入優化 Ticket）
-- use_whitenoise                   → y
-- use_heroku                       → n
-- ci_tool                          → Github
-- keep_local_envs_in_vcs           → y
-- debug                            → y
-
-### uv套件管理
-
-**讀取 lock 檔案，把套件實際裝進環境**
 ```bash
 uv sync
 ```
 
-**新增套件到 pyproject.toml，自動更新 lock，並安裝**
-```bash
-uv add <套件名稱>
+### 3. 設定環境變數
+
+在 `.envs/.local/` 目錄下建立以下兩個檔案：
+
+**`.envs/.local/.django`**
+```
+USE_DOCKER=yes
+IPYTHONDIR=/app/.ipython
+REDIS_URL=redis://redis:6379/0
+CELERY_FLOWER_USER=debug
+CELERY_FLOWER_PASSWORD=debug
 ```
 
-**只更新 lock 檔案（計算依賴），不裝套件**
+**`.envs/.local/.postgres`**
+```
+POSTGRES_HOST=postgres
+POSTGRES_PORT=5432
+POSTGRES_DB=maiagent
+POSTGRES_USER=<your_user>
+POSTGRES_PASSWORD=<your_password>
+DATABASE_URL=postgres://<your_user>:<your_password>@postgres:5432/maiagent
+```
+
+### 4. 啟動 Docker 服務
+
 ```bash
+docker compose -f docker-compose.local.yml up -d
+```
+
+### 5. 套用資料庫 Migration
+
+```bash
+docker compose -f docker-compose.local.yml exec django python manage.py migrate
+```
+
+### 6. 載入基礎資料
+
+```bash
+docker compose -f docker-compose.local.yml exec django python manage.py loaddata maiagent/fixtures/initial_data.json
+```
+
+### 7. 建立管理員帳號
+
+```bash
+docker compose -f docker-compose.local.yml exec django python manage.py createsuperuser
+```
+
+---
+
+## 開發指令
+
+### 執行測試
+
+```bash
+docker compose -f docker-compose.local.yml exec django pytest
+```
+
+### 執行 Linter
+
+```bash
+docker compose -f docker-compose.local.yml exec django ruff check .
+```
+
+### 自動修正 Linter 問題
+
+```bash
+docker compose -f docker-compose.local.yml exec django ruff check . --fix
+```
+
+### 建立 Migration
+
+```bash
+docker compose -f docker-compose.local.yml exec django python manage.py makemigrations
+```
+
+### 建立 Django App
+
+```bash
+# 建立 App 目錄
+docker compose -f docker-compose.local.yml exec django python manage.py startapp <app_name> maiagent/<app_name>
+
+# 刪除預設測試檔案
+docker compose -f docker-compose.local.yml exec django rm maiagent/<app_name>/tests.py
+
+# 建立測試目錄
+docker compose -f docker-compose.local.yml exec django mkdir maiagent/<app_name>/tests
+docker compose -f docker-compose.local.yml exec django touch maiagent/<app_name>/tests/__init__.py
+docker compose -f docker-compose.local.yml exec django touch maiagent/<app_name>/tests/test_models.py
+```
+
+建立完成後，至 `config/settings/base.py` 將新的 App 加入 `LOCAL_APPS`。
+
+### Celery
+
+```bash
+# 查看 Celery 監控介面（Flower）
+# http://localhost:5555
+```
+
+### Email 測試（Mailpit）
+
+```bash
+# 查看測試信件
+# http://localhost:8025
+```
+
+---
+
+## uv 套件管理
+
+```bash
+# 安裝所有依賴
+uv sync
+
+# 新增套件
+uv add <套件名稱>
+
+# 只更新 lock 檔案（不安裝）
 uv lock
 ```
 
-### Django建立App
+---
 
-**建立App目錄**
-```bash
-# python manage.py startapp <app 名稱> <相對路徑>
-python manage.py startapp permissions maiagent/permissions
+## 專案架構
 
-# 使用docker指令調用容器環境建立Django App
-docker compose -f docker-compose.local.yml exec django python manage.py startapp permissions maiagent/permissions
+```
+maiagent/
+├── core/           → 共用基礎模組（Enum 類資料表、抽象基底類別）
+├── permissions/    → 權限系統（Module、Action、Permission、Role、UserGroup）
+├── users/          → 使用者管理（User、UserToken）
+├── ai_modules/     → AI 模型管理（AIModule、Scene、SceneAIModule）
+├── conversations/  → 對話管理（Conversation、Message）
+└── audit/          → 審計日誌（ModifyLog、EventLog）
 ```
 
-**預設App內容如下**
-  - migrations\
-  - __init__.py
-  - admin.py
-  - apps.py
-  - models.py
-  - tests.py
-  - views.py
+### AI 模型路由策略
 
-**目錄調整**
-```bash
+系統支援三種路由策略，由 `Scene.routing_strategy` 控制：
 
-# 刪除檔案
-docker compose -f docker-compose.local.yml exec django rm maiagent/permissions/tests.py
+| 策略 | 說明 |
+|------|------|
+| `weight` | 根據權重隨機選擇 AI 模型 |
+| `priority` | 依優先順序選擇，失敗則降級 |
+| `fixed` | 固定使用預設模型 |
 
-# 建立測試目錄
-docker compose -f docker-compose.local.yml exec django mkdir maiagent/permissions/tests
+### 新增 AI 模型
 
-# 建立測試檔案
-docker compose -f docker-compose.local.yml exec django touch maiagent/permissions/tests/__init__.py
-docker compose -f docker-compose.local.yml exec django touch maiagent/permissions/tests/test_models.py
+在 `maiagent/ai_modules/strategies/` 目錄下新增 Strategy 類別：
+
+```python
+from .base import BaseAIStrategy
+
+class MyAIStrategy(BaseAIStrategy):
+    def generate(self, prompt: str) -> str:
+        # 實作呼叫 AI API 的邏輯
+        ...
 ```
 
-- 至config/settings/base.py內，將新的App加入到LOCAL_APPS內
+並在 `maiagent/ai_modules/strategies/__init__.py` 的 `STRATEGY_MAP` 加入對應的 code：
 
-
-## 專案目錄結構：
-```markdown
-MaiAgent\
-├── .devcontainer\                                              # VS Code Dev Container 設定，讓人可以直接用容器化開發環境
-|   ├── bash_history
-|   ├── bashrc.override.sh
-|   └── devcontainer.json
-|
-├── .envs\                                                      # 環境變數檔案（.local / .production），存 DATABASE_URL、密鑰等
-|   ├── .local\
-|   |   ├── .django
-|   |   └── .postgres
-|   |
-|   └── .production\
-|       ├── .django
-|       └── .postgres
-|
-├── .github\                                                    # GitHub Actions CI 設定（ci.yml）跟 dependabot 自動更新套件設定
-|   ├── workflows\
-|   |   └── ci.yml
-|   |
-|   └── dependabot.yml
-|
-├── .ruff_cache\                                                # ruff 執行後的快取，自動產生，不用管
-├── .venv\                                                      # uv 自動建立的虛擬環境
-|
-├── compose\
-|   ├── local\                                                  # 本地開發用的 Dockerfile 跟啟動腳本
-|   |   ├── django\                                             # Django 容器設定（含 celery worker、beat、flower 的啟動腳本）
-|   |   |   ├── celery\
-|   |   |   |   ├── beat\
-|   |   |   |   |   └── start
-|   |   |   |   |
-|   |   |   |   ├── flower\
-|   |   |   |   |   └── start
-|   |   |   |   |
-|   |   |   |   └── worker\
-|   |   |   |       └── start
-|   |   |   |
-|   |   |   ├── Dockerfile
-|   |   |   └── start
-|   |   |
-|   |   └── docs\                                               # 文件用的容器
-|   |       ├── Dockerfile
-|   |       └── start
-|   |
-|   └── production\                                             # 正式環境用的設定
-|       ├── django\
-|       |   ├── celery\
-|       |   |   ├── beat\
-|       |   |   |   └── start
-|       |   |   |
-|       |   |   ├── flower\
-|       |   |   |   └── start
-|       |   |   |
-|       |   |   └── worker\
-|       |   |       └── start
-|       |   |
-|       |   ├── Dockerfile
-|       |   ├── entrypoint
-|       |   └── start
-|       |
-|       ├── nginx\                                              # 反向代理設定
-|       |   ├── default.conf
-|       |   └── Dockerfile
-|       |
-|       ├── postgres\                                           # 含資料庫備份腳本
-|       |   ├── maintenance\
-|       |   |   ├── _sourced\
-|       |   |   |   ├── constants.sh
-|       |   |   |   ├── countdown.sh
-|       |   |   |   ├── messages.sh
-|       |   |   |   └── yes_no.sh
-|       |   |   |
-|       |   |   ├── backup
-|       |   |   ├── backups
-|       |   |   ├── restore
-|       |   |   └── rmbackup
-|       |   |
-|       |   └── Dockerfile
-|       |
-|       └── traefik\                                            # 正式環境的 HTTPS 反向代理
-|           ├── Dockerfile
-|           └── traefik.yml
-|
-├── config\
-|   ├── settings\
-|   |   ├── __init__.py
-|   |   ├── base.py                                             # 共用設定
-|   |   ├── local.py                                            # 本地開發專用設定
-|   |   ├── production.py                                       # 正式環境專用設定
-|   |   └── test.py                                             # 測試環境專用設定
-|   |
-|   ├── __init__.py
-|   ├── api_router.py                                           # DRF 的路由總表（你的 API endpoints 會註冊在這裡）
-|   ├── celery_app.py                                           # Celery 初始化設定
-|   ├── urls.py                                                 # Django 的總路由
-|   └── wsgi.py                                                 # WSGI 進入點（部署用）
-|
-├── core\
-|   ├── migrations\
-|   |   └── __init__.py
-|   |
-|   ├── tests\
-|   |   ├── __init__.py
-|   |   └── test_models.py
-|   |
-|   ├── __init__.py
-|   ├── admin.py
-|   ├── apps.py
-|   ├── models.py
-|   └── views.py
-|
-├── docs\                                                       # Sphinx 文件系統，產生技術文件用的
-|   ├── __init__.py
-|   ├── conf.py
-|   ├── howto.rst
-|   ├── index.rst
-|   ├── make.bat
-|   ├── Makefile
-|   └── users.rst
-|
-├── locale\                                                     # 多語系翻譯檔案（英文、法文、葡萄牙文）
-|   ├── en_US\
-|   |   └── LC_MESSAGES\
-|   |       └── django.po
-|   |
-|   ├── fr_FR\
-|   |   └── LC_MESSAGES\
-|   |       └── django.po
-|   |
-|   ├── pt_BR\
-|   |   └── LC_MESSAGES\
-|   |       └── django.po
-|   |
-|   └── README.md
-|
-├── maiagent\                                                   # 這是 cookiecutter 用「project_slug」自動產生的主資料夾
-|   ├── contrib\
-|   |   ├── sites\                                              # Django Sites framework 的客製化
-|   |   |   ├── migrations\
-|   |   |   |   ├── __init__.py
-|   |   |   |   ├── 0001_initial.py
-|   |   |   |   ├── 0002_alter_domain_unique.py
-|   |   |   |   ├── 0003_set_site_domain_and_name.py
-|   |   |   |   └── 0004_alter_options_ordering_domain.py
-|   |   |   |
-|   |   |   └── __init__.py
-|   |   |
-|   |   └── __init__.py
-|   |
-|   ├── core\
-|   |   ├── migrations\
-|   |   |   └── __init__.py
-|   |   |
-|   |   ├── tests\
-|   |   |   ├── __init__.py
-|   |   |   └── test_models.py
-|   |   |
-|   |   ├── __init__.py
-|   |   ├── admin.py
-|   |   ├── apps.py
-|   |   ├── models.py
-|   |   └── views.py
-|   |
-|   ├── static\                                                 # CSS、JS、圖片等靜態檔案
-|   |   ├── css\
-|   |   |   └── project.css
-|   |   |
-|   |   ├── fonts\
-|   |   |   └── .gitkeep
-|   |   |
-|   |   ├── images\
-|   |   |   └── favicons\
-|   |   |       └── favicon.ico
-|   |   |
-|   |   └── js\
-|   |       └── project.js#
-|   |
-|   ├── templates\                                              # HTML 模板（allauth 登入頁、首頁、錯誤頁等）
-|   |   ├── account\
-|   |   |   └── base_manage_password.html
-|   |   |
-|   |   ├── allauth\
-|   |   |   ├── elements\
-|   |   |   |   ├── alert.html
-|   |   |   |   ├── badge.html
-|   |   |   |   ├── button.html
-|   |   |   |   ├── field.html
-|   |   |   |   ├── fields.html
-|   |   |   |   ├── panel.html
-|   |   |   |   └── table.html
-|   |   |   |
-|   |   |   └── layouts\
-|   |   |       ├── entrance.html
-|   |   |       └── manage.html
-|   |   |
-|   |   ├── pages\
-|   |   |   ├── about.html
-|   |   |   └── home.html
-|   |   |
-|   |   ├── users\
-|   |   |   ├── user_detail.html
-|   |   |   └── user_form.html
-|   |   |
-|   |   ├── 403_csrf.html
-|   |   ├── 403.html
-|   |   ├── 404.html
-|   |   ├── 500.html
-|   |   └── base.html
-|   |
-|   ├── users\                                                  # 使用者相關功能（model、API、表單、測試）
-|   |   ├── api\
-|   |   |   ├── __init__.py
-|   |   |   ├── serializers.py
-|   |   |   └── views.py
-|   |   |
-|   |   ├── migrations\
-|   |   |   ├── __init__.py
-|   |   |   └── 0001_initial.py
-|   |   |
-|   |   ├── tests\
-|   |   |   ├── api\
-|   |   |   |   ├── __init__.py
-|   |   |   |   ├── test_openapi.py
-|   |   |   |   ├── test_urls.py
-|   |   |   |   └── test_views.py
-|   |   |   |
-|   |   |   ├── __init__.py
-|   |   |   ├── factories.py
-|   |   |   ├── test_admin.py
-|   |   |   ├── test_forms.py
-|   |   |   ├── test_models.py
-|   |   |   ├── test_tasks.py
-|   |   |   ├── test_urls.py
-|   |   |   └── test_views.py
-|   |   |
-|   |   ├── __init__.py
-|   |   ├── adapters.py
-|   |   ├── admin.py
-|   |   ├── apps.py
-|   |   ├── context_processors.py
-|   |   ├── forms.py
-|   |   ├── models.py
-|   |   ├── tasks.py
-|   |   ├── urls.py
-|   |   └── views.py
-|   |
-|   ├── __init__.py
-|   └── conftest.py                                             # pytest 的全域共用設定（fixture 等）
-|
-├── tests\                                                      # 專案層級的測試（目前只有測 dotenv 合併腳本）
-|   ├── __init__.py
-|   └── test_merge_production_dotenvs_in_dotenv.py
-|
-├── venv\                                                       # 你自己建的 conda 環境放這裡
-|
-├── .dockerignore                                               # Docker build 時要忽略的檔案
-├── .editorconfig                                               # 跨編輯器的程式碼風格統一設定
-├── .gitattributes                                              # Git 的檔案屬性設定（換行符號等）
-├── .gitignore                                                  # Git 忽略清單
-├── .pre-commit-config.yaml                                     # pre-commit 設定，commit 前自動檢查
-├── .python-version                                             # 指定 Python 版本
-├── .readthedocs.yml                                            # ReadTheDocs 文件託管設定
-├── docker-compose.docs.yml                                     # 文件系統用的容器編排
-├── docker-compose.local.yml                                    # 本地開發用的容器編排
-├── docker-compose.production.yml                               # 正式環境用的容器編排
-├── justfile                                                    # 類似 Makefile，定義常用指令的捷徑
-├── manage.py                                                   # Django 管理指令入口
-├── merge_production_dotenvs_in_dotenv.py                       # 部署時合併多個 env 檔案的工具腳本
-├── pyproject.toml                                              # 專案依賴、ruff/pytest/mypy 設定
-├── README.md                                                   # 專案說明
-└── uv.lock                                                     # 套件版本鎖定檔
+```python
+STRATEGY_MAP = {
+    "mock": MockStrategy,
+    "my-ai": MyAIStrategy,  # 新增這行
+}
 ```
+
+---
+
+## 待優化項目
+
+詳細說明請參考 [docs/TICKETS.md](docs/TICKETS.md) 或 [GitHub Issues](https://github.com/RLwood0929/MaiAgent/issues)。
+
+| 項目 | 優先度 |
+|------|--------|
+| JWT 黑名單機制與權限驗證策略 | High |
+| Django Admin 細緻權限控制 | Medium |
+| 硬刪除 API 權限控制 | Medium |
+| WebSocket 即時推送 | Medium |
+| 關鍵字索引優化 | Low |
+| PUT endpoint 實作 | Low |
+| Conversation name 自動產生優化 | Low |
+| 多租戶資料隔離 | Low |
+
+---
+
+## Settings
+
+Moved to [settings](https://cookiecutter-django.readthedocs.io/en/latest/1-getting-started/settings.html).
+
+## Deployment
+
+See detailed [cookiecutter-django Docker documentation](https://cookiecutter-django.readthedocs.io/en/latest/3-deployment/deployment-with-docker.html).
