@@ -1,4 +1,4 @@
-# MaiAgent 系統設計說明
+# ConvoCore 系統設計說明
 
 ## 目錄
 
