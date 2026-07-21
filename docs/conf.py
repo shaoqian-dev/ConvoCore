@@ -28,7 +28,7 @@ django.setup()
 
 # -- Project information -----------------------------------------------------
 
-project = "MaiAgent"
+project = "ConvoCore"
 copyright = """2026, Qian"""  # noqa: A001
 author = "Qian"
 

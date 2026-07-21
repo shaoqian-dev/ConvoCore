@@ -1,9 +1,9 @@
-.. MaiAgent documentation master file, created by
+.. ConvoCore documentation master file, created by
    sphinx-quickstart.
    You can adapt this file completely to your liking, but it should at least
    contain the root `toctree` directive.
 
-Welcome to MaiAgent's documentation!
+Welcome to ConvoCore's documentation!
 ======================================================================
 
 .. toctree::

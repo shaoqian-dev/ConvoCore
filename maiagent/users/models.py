@@ -17,7 +17,7 @@ from maiagent.core.models import LoginType
 
 class User(AbstractUser):
     """
-    Default custom user model for MaiAgent.
+    Default custom user model for ConvoCore.
     If adding fields that need to be filled at user signup,
     check forms.SignupForm and forms.SocialSignupForms accordingly.
     """
