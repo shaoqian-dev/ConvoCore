@@ -1,4 +1,4 @@
-# MaiAgent
+# ConvoCore
 
 Gen AI 自動回覆平台後端系統
 
@@ -7,7 +7,7 @@ Gen AI 自動回覆平台後端系統
 
 ## 專案說明
 
-MaiAgent 是一個生成式 AI 自動回覆平台後端系統，
+ConvoCore 是一個生成式 AI 自動回覆平台後端系統，
 核心功能在於透過 AI 自動回覆使用者的查詢，
 並根據不同場景（客服、知識管理等）使用不同的預設設定與處理邏輯。
 
@@ -39,7 +39,7 @@ MaiAgent 是一個生成式 AI 自動回覆平台後端系統，
 ### 相關文件
 
 - [系統設計說明](docs/DESIGN.md)
-- [優化項目清單](docs/TICKETS.md)
+- [優化項目清單](docs/ROADMAP.md)
 
 ### API 文件
 
@@ -62,7 +62,7 @@ MaiAgent 是一個生成式 AI 自動回覆平台後端系統，
 
 ```bash
 # 建立虛擬環境
-conda create -p ./venv/maiagent python=3.12
+conda create -p ./venv/maiagent python=3.14
 
 # 進入虛擬環境
 conda activate ./venv/maiagent
@@ -259,7 +259,7 @@ GET /api/conversations/search/?q=關鍵字
 
 ## 待優化項目
 
-詳細說明請參考 [docs/TICKETS.md](docs/TICKETS.md) 或 [GitHub Issues](https://github.com/RLwood0929/MaiAgent/issues)。
+詳細說明請參考 [docs/ROADMAP.md](docs/ROADMAP.md) 或 [GitHub Issues](https://github.com/RLwood0929/ConvoCore/issues)。
 
 | 項目 | 優先度 |
 |------|--------|
