@@ -332,7 +332,7 @@ POST /api/auth/token/  →  取得 access_token（30分鐘）+ refresh_token（7
 | 自動化測試 | 涵蓋 model、API、Admin、Celery Task 的單元測試 |
 | RESTful API | 資源導向設計，正確使用 HTTP 動詞 |
 | Clean Code | 命名清楚、函式單一職責、避免魔法數字 |
-| 版本控制 | Git Flow、Conventional Commits、PR Review |
+| 版本控制 | 功能分支開發、Conventional Commits、PR Review |
 | DevOps | GitHub Actions CI、Docker 統一環境 |
 
 ### 多人協作流程
