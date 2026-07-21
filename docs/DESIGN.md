@@ -60,7 +60,7 @@ maiagent/
     └── EventLog（系統事件日誌）
 ```
 
-### 1.3 硬體架構
+### 1.3 部署架構
 
 ```
 ┌─────────────────────────────────────────┐
@@ -301,7 +301,7 @@ JWT 認證流程：
 POST /api/auth/token/  →  取得 access_token（30分鐘）+ refresh_token（7天）
 每個 API 請求帶 Authorization: Bearer <token>
 
-權限驗證策略（待實作，見 TICKETS.md TICKET-001）：
+權限驗證策略（待實作，見 ROADMAP.md）：
 登入時計算完整權限清單 → 寫入 JWT payload
 後續請求直接解析 JWT，不需要查詢資料庫
 ```
@@ -328,13 +328,12 @@ POST /api/auth/token/  →  取得 access_token（30分鐘）+ refresh_token（7
 
 | 原則 | 實踐方式 |
 |------|----------|
-| 敏捷開發 | 功能拆小，每個 PR 範圍聚焦 |
-| TDD | 先寫測試（Red）→ 寫實作（Green）→ 重構（Refactor） |
-| DDD | 以業務概念劃分模組，不以技術層劃分 |
+| 模組化分層 | 以業務領域劃分模組（DDD 精神），不以技術層劃分 |
+| 自動化測試 | 涵蓋 model、API、Admin、Celery Task 的單元測試 |
 | RESTful API | 資源導向設計，正確使用 HTTP 動詞 |
 | Clean Code | 命名清楚、函式單一職責、避免魔法數字 |
+| 版本控制 | Git Flow、Conventional Commits、PR Review |
 | DevOps | GitHub Actions CI、Docker 統一環境 |
-| Unit Test | 274 個測試案例，涵蓋 model、API、Admin、Celery Task |
 
 ### 多人協作流程
 
