@@ -1,7 +1,7 @@
-# MaiAgent 優化項目清單
+# ConvoCore Roadmap
 
-本文件列出因測驗時間有限，尚未實作的優化項目。
-完整 Issue 追蹤請至 [GitHub Issues](https://github.com/RLwood0929/MaiAgent/issues)。
+尚未實作的優化項目與未來規劃如下。
+完整 Issue 追蹤請至 [GitHub Issues](https://github.com/shaoqian-dev/ConvoCore/issues)。
 
 ---
 
@@ -36,7 +36,7 @@
 └── 重新登入後取得最新權限
 ```
 
-### 請求支援內容
+### 實作項目
 - 實作 simplejwt blacklist 設定
 - 實作登入時權限計算邏輯
 - 實作角色異動時的批次踢出機制
@@ -59,7 +59,7 @@
 - 客服主管只能查看對話記錄，無法修改系統設定
 - 系統管理員才能修改 AI 模型、場景設定
 
-### 請求支援內容
+### 實作項目
 - 設計 Admin 權限控制機制
 - 實作各 ModelAdmin 的 `has_add/change/delete/view_permission`
 
@@ -76,7 +76,7 @@
 ### 目標
 硬刪除操作需要更高層級的權限，一般使用者不能執行硬刪除。
 
-### 請求支援內容
+### 實作項目
 - 實作硬刪除專用的 Permission Class
 - 整合進各 ViewSet
 
@@ -102,7 +102,7 @@ Celery Task 完成
 └── 前端即時收到 AI 回覆，不需要輪詢
 ```
 
-### 請求支援內容
+### 實作項目
 - 評估引入 Django Channels 的影響範圍
 - 設計 WebSocket 連線管理機制
 - 實作 Celery Task 完成後的推送邏輯
@@ -123,7 +123,7 @@ Celery Task 完成
 - 支援同義詞、詞幹還原
 - 更好的中文分詞（搭配 IK Analyzer）
 
-### 請求支援內容
+### 實作項目
 - 評估引入 Elasticsearch 的影響範圍
 - 設計 Django 與 Elasticsearch 的同步機制（django-elasticsearch-dsl）
 - 實作搜尋 API 切換
@@ -138,7 +138,7 @@ Celery Task 完成
 目前所有更新 API 只實作 PATCH（部分更新），
 部分業務場景可能需要 PUT（完整覆蓋更新）。
 
-### 請求支援內容
+### 實作項目
 - 評估各 API 是否需要 PUT
 - 補上對應的測試案例
 
@@ -156,7 +156,7 @@ Celery Task 完成
 Conversation 建立後，自動取第一則訊息的前 20 字作為名稱。
 進階版：使用 AI 自動產生對話摘要作為名稱。
 
-### 請求支援內容
+### 實作項目
 - 決定實作位置（`save()` vs Celery Task）
 - 實作自動取前 20 字的邏輯
 
@@ -192,6 +192,6 @@ Conversation、Scene
 └── 可跨租戶查看所有資料（用於維運除錯）
 ```
 
-### 請求支援內容
+### 實作項目
 - 評估多租戶架構設計
 - 規劃資料隔離的實作方式
