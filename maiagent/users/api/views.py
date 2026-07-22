@@ -28,6 +28,7 @@ class UserViewSet(RetrieveModelMixin, ListModelMixin, UpdateModelMixin, GenericV
         serializer = UserSerializer(request.user, context={"request": request})
         return Response(status=status.HTTP_200_OK, data=serializer.data)
 
+
 class LogoutView(GenericViewSet):
     permission_classes = [IsAuthenticated]
 

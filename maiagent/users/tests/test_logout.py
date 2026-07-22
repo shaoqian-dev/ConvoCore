@@ -3,6 +3,8 @@
 Writer: Qian
 """
 
+import secrets
+
 import pytest
 from django.urls import reverse
 from rest_framework import status
@@ -24,13 +26,14 @@ class TestLogout:
 
         # pylint: disable=attribute-defined-outside-init
         self.client = APIClient()
-        self.user = UserFactory(password="testpass123")
+        self.password = secrets.token_urlsafe(16)
+        self.user = UserFactory(password=self.password)
 
         # 取得 access + refresh token
         token_url = reverse("token_obtain_pair")
         response = self.client.post(
             token_url,
-            {"username": self.user.username, "password": "testpass123"},
+            {"username": self.user.username, "password": self.password},
         )
         self.access_token = response.data["access"]
         self.refresh_token = response.data["refresh"]
@@ -42,7 +45,7 @@ class TestLogout:
 
         url = reverse("logout")
         self.client.credentials(
-            HTTP_AUTHORIZATION=f"Bearer {self.access_token}"
+            HTTP_AUTHORIZATION=f"Bearer {self.access_token}",
         )
         response = self.client.post(url, {"refresh": self.refresh_token})
 
@@ -50,13 +53,13 @@ class TestLogout:
 
     def test_logout_blacklists_refresh_token(self):
         """
-        測試登出後 refresh token 進入黑名單，無法再換新的 access token
+        測試登出後 refresh token 進入黑名單, 無法再換新的 access token
         """
 
         # 先登出
         logout_url = reverse("logout")
         self.client.credentials(
-            HTTP_AUTHORIZATION=f"Bearer {self.access_token}"
+            HTTP_AUTHORIZATION=f"Bearer {self.access_token}",
         )
         self.client.post(logout_url, {"refresh": self.refresh_token})
 
@@ -77,7 +80,7 @@ class TestLogout:
 
         url = reverse("logout")
         self.client.credentials(
-            HTTP_AUTHORIZATION=f"Bearer {self.access_token}"
+            HTTP_AUTHORIZATION=f"Bearer {self.access_token}",
         )
         response = self.client.post(url, {})
 
@@ -90,7 +93,7 @@ class TestLogout:
 
         url = reverse("logout")
         self.client.credentials(
-            HTTP_AUTHORIZATION=f"Bearer {self.access_token}"
+            HTTP_AUTHORIZATION=f"Bearer {self.access_token}",
         )
         response = self.client.post(url, {"refresh": "invalid-token"})
 
@@ -98,7 +101,7 @@ class TestLogout:
 
     def test_logout_requires_authentication(self):
         """
-        測試未登入無法呼叫登出 API，回傳 401
+        測試未登入無法呼叫登出 API, 回傳 401
         """
 
         url = reverse("logout")
